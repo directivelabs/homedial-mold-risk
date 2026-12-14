@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0-beta] - 2026-12-14
+
 ### Changed
 - Renamed before release. The shown name is **Homedial Mold Risk** in HACS (`hacs.json`), Home Assistant (`manifest.json`), the setup form text, the site device model and log messages; the hidden code name and domain `dlabs_hygrisk` stay, so entity IDs and saved data do not change. Guard G-8 checks the name.
 - Product links (`manifest.json` `documentation` and `issue_tracker`, the setup form's README link, the VM kit manifest) point at the planned public repository `directivelabs/homedial-mold-risk`. `tests/test_public_name.py` checks the name and links, and that no earlier name is shown.
