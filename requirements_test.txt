@@ -1,6 +1,6 @@
 # Core tests (session 1). The Home Assistant test harness
 # (pytest-homeassistant-custom-component) is added with tests/ha in session 2.
-pytest==9.1.1
+pytest==9.2.0
 pytest-cov==7.1.0
 hypothesis==6.168.3
 mpmath==1.4.1
