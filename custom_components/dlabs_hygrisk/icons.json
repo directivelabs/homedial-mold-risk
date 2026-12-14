@@ -1,0 +1,47 @@
+{
+  "entity": {
+    "sensor": {
+      "mold_risk": {
+        "default": "mdi:shield-alert-outline",
+        "state": {
+          "low": "mdi:shield-check-outline",
+          "watch": "mdi:shield-outline",
+          "elevated": "mdi:shield-alert-outline",
+          "high": "mdi:shield-alert",
+          "uncertain": "mdi:shield-off-outline"
+        }
+      },
+      "mold_index": { "default": "mdi:chart-line" },
+      "index_room_air": { "default": "mdi:chart-line" },
+      "index_cautious": { "default": "mdi:chart-line" },
+      "critical_surface_temperature": { "default": "mdi:thermometer-alert" },
+      "surface_humidity": { "default": "mdi:water-percent" },
+      "surface_temperature": { "default": "mdi:thermometer" },
+      "dew_point": { "default": "mdi:water-thermometer" },
+      "dew_point_margin": { "default": "mdi:thermometer-minus" },
+      "confidence": { "default": "mdi:gauge" },
+      "advice": { "default": "mdi:information-outline" },
+      "surface_method": { "default": "mdi:ruler" },
+      "hours_above_critical_cautious": { "default": "mdi:timer-sand" },
+      "hours_above_critical_estimate": { "default": "mdi:timer-sand" },
+      "data_coverage": { "default": "mdi:percent" },
+      "wood_emc": { "default": "mdi:tree" },
+      "wood_mc_measured": { "default": "mdi:tree" },
+      "calibrated_factor": { "default": "mdi:tune-variant" },
+      "model_version": { "default": "mdi:information" },
+      "ground_reference": { "default": "mdi:earth" },
+      "thermal_regime": { "default": "mdi:home-thermometer-outline" },
+      "outdoor_status": { "default": "mdi:weather-partly-cloudy" }
+    },
+    "binary_sensor": {
+      "condensation": { "default": "mdi:water" },
+      "condensation_possible": { "default": "mdi:water-outline" },
+      "duct_condensation": { "default": "mdi:water" },
+      "data_problem": { "default": "mdi:alert-circle-outline" },
+      "result_limited": { "default": "mdi:alert-outline" }
+    },
+    "button": {
+      "reset_index": { "default": "mdi:restart" }
+    }
+  }
+}

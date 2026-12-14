@@ -1,0 +1,59 @@
+# Spec Test T6: nightly Hypothesis random-seed profile, and the P-M7 / P-M8 reports uploaded
+# as artifacts (O-51). Reports only: a failure opens an issue and blocks nothing.
+name: Nightly
+
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  properties:
+    name: random-seed properties and P-M7 / P-M8 reports
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements_test.txt
+      - name: Core tests, Hypothesis nightly profile (random seeds)
+        env:
+          HYPOTHESIS_PROFILE: nightly
+        run: pytest tests/core -q
+      - name: P-M7 and P-M8 reports (reported, not asserted)
+        if: always()
+        env:
+          MW_REPORT_RUNS: "1000"
+          MW_REPORT_DIR: reports
+        run: |
+          export MW_REPORT_SEED="${GITHUB_RUN_ID}"
+          pytest tests/core/test_reports_pm7_pm8.py -q -s
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: p-m7-p-m8-reports
+          path: reports/
+          if-no-files-found: warn
+
+  open-issue:
+    name: open an issue on failure
+    needs: properties
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >-
+          gh issue create --repo "$GITHUB_REPOSITORY"
+          --title "Nightly property run failed"
+          --body "The nightly random-seed run failed: $RUN_URL.
+          A shrunk counterexample becomes an @example (CLAUDE.md §6); a real counterexample to an
+          asserted property is a spec finding. Never loosen a tolerance to make it pass."

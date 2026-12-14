@@ -1,0 +1,65 @@
+# Spec Test T6: on a tag v*, re-run everything; assert EG-1 to EG-3 pass and no NIR label in
+# core/const.py; assert the CHANGELOG has an entry for the tag; manifest version = tag; then
+# create the GitHub release that HACS picks up. Blocking.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  validate:
+    uses: ./.github/workflows/validate.yml
+
+  guards-private:
+    uses: ./.github/workflows/guards-private.yml
+    secrets: inherit
+
+  release-checks:
+    name: release rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements_test.txt
+      - name: Evidence gate (EG-1 to EG-3)
+        run: pytest tests/core/test_const_pins.py tests/core/test_evidence_gate.py -q
+      - name: Guards in release mode (no NIR label; manifest version = tag)
+        run: python scripts/check_guards.py --release "$GITHUB_REF_NAME"
+      - name: CHANGELOG has an entry for the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! grep -qF "## [${version}]" CHANGELOG.md; then
+            echo "CHANGELOG.md has no '## [${version}]' entry"
+            exit 1
+          fi
+
+  release:
+    name: create the GitHub release
+    needs: [tests, validate, guards-private, release-checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Release notes from the CHANGELOG entry
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v h="## [${version}]" 'index($0, h) == 1 {on = 1; next} on && /^## \[/ {exit} on {print}' \
+            CHANGELOG.md > notes.md
+      - name: Create the release (a tag with a suffix, such as -beta, is a pre-release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flag=""
+          case "$GITHUB_REF_NAME" in *-*) flag="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag $flag

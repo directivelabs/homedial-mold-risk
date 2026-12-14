@@ -1,0 +1,55 @@
+[
+ {
+  "id": "EX01",
+  "name": "Site reading psychrometrics vs R7-40 / R7-41 (INFERRED arithmetic)",
+  "outputs": {
+   "e_hPa": 15.516,
+   "Td_C": 13.572,
+   "RHs": {
+    "21": 62.542,
+    "20": 66.519,
+    "19": 70.782,
+    "18": 75.353,
+    "17": 80.259,
+    "16": 85.525,
+    "15": 91.182
+   }
+  },
+  "research_values": {
+   "e": 15.52,
+   "Td": 13.57,
+   "RHs": [
+    62.5,
+    66.5,
+    70.8,
+    75.4,
+    80.3,
+    85.5,
+    91.2
+   ]
+  },
+  "scope": "docs_examples_only"
+ },
+ {
+  "id": "EX02",
+  "name": "Site growth time scale vs R2 house s.4 (INFERRED arithmetic)",
+  "outputs": {
+   "f_23.2_85": 1412.46,
+   "f_20_97": 249.232,
+   "days_to_M1_23.2_85": 59.417
+  },
+  "research_values": {
+   "f": "~1412 h / ~249 h",
+   "days": "about 59"
+  },
+  "scope": "docs_examples_only"
+ },
+ {
+  "id": "EX03",
+  "name": "Site critical temperature vs R7-42 flat 80 % (17.05)",
+  "outputs": {
+   "VS_literal_RHcrit": 17.068
+  },
+  "scope": "docs_examples_only"
+ }
+]

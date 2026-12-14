@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Directive Labs Hygrisk icon: a moisture drop around a house with a rising index. -->
+  <defs>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2BB3A3"/>
+      <stop offset="1" stop-color="#1E5FA8"/>
+    </linearGradient>
+  </defs>
+  <path d="M128 6 C128 6 38 108 38 160 A90 90 0 0 0 218 160 C218 108 128 6 128 6 Z" fill="url(#drop)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M78 146 L128 102 L178 146"/>
+    <path d="M92 134 L92 214 L164 214 L164 134"/>
+  </g>
+  <g fill="#FFFFFF">
+    <rect x="104" y="186" width="12" height="16" rx="2"/>
+    <rect x="122" y="172" width="12" height="30" rx="2"/>
+    <rect x="140" y="156" width="12" height="46" rx="2"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+[project]
+name = "dlabs-hygrisk"
+version = "0.1.0"
+description = "Homedial Mold Risk: surface mold-growth risk estimate for Home Assistant (VTT / ASHRAE 160 Addendum e)."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+# tests/ha (pytest-homeassistant-custom-component) needs auto mode; ignored where unused.
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore:Unknown config option:pytest.PytestConfigWarning"]
+
+[tool.coverage.run]
+source = ["custom_components/dlabs_hygrisk/core"]
+branch = true
+
+[tool.coverage.report]
+# DP (Test T6): core branch coverage >= 90 %.
+fail_under = 90
+show_missing = true
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+extend-exclude = ["_private"]
+
+[tool.ruff.format]
+# ruff >= 0.16 also formats Python code blocks inside Markdown. The design documents
+# (SPEC_v0.2.md, CLAUDE.md, docs/) are redacted copies and must not be rewritten.
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "RUF001",  # ambiguous unicode in strings: °, ±, ≤ are intended
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E741"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["custom_components"]

@@ -1,0 +1,1140 @@
+[
+ {
+  "id": "V01",
+  "name": "Air vapour pressure and dew point (generic 23.0 C / 55 %)",
+  "inputs": {
+   "T_air_C": 23.0,
+   "RH_air_pct": 55.0
+  },
+  "outputs": {
+   "e_hPa": 15.414,
+   "e_hPa_full": "15.413810405368805",
+   "Td_C": 13.47
+  },
+  "cross_check": "self-consistency only (P1, P3, P4)"
+ },
+ {
+  "id": "V02",
+  "name": "Surface RH from air vapour pressure (e chained from V01, unrounded)",
+  "inputs": {
+   "e_hPa": "vapour_pressure(23.0, 55.0) = 15.413810405368805",
+   "Ts_C": [
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15
+   ]
+  },
+  "outputs": {
+   "21": 62.13,
+   "20": 66.08,
+   "19": 70.315,
+   "18": 74.856,
+   "17": 79.729,
+   "16": 84.961,
+   "15": 90.58
+  },
+  "cross_check": "self-consistency only (P5)"
+ },
+ {
+  "id": "V03",
+  "name": "DIN 4108-2 boundary case (20 C / 50 %, RHs 80 %)",
+  "inputs": {
+   "T_i": 20.0,
+   "RH_i": 50.0,
+   "T_e": -5.0,
+   "RHs_target": 80.0
+  },
+  "outputs": {
+   "theta_si_min_C": 12.617,
+   "f_Rsi": 0.705
+  },
+  "published": {
+   "theta_si_min_C": 12.62,
+   "f_Rsi": 0.705,
+   "src": "R2b-37 (INFERRED arithmetic); DIN 0.70 condition R2b-36"
+  }
+ },
+ {
+  "id": "V04",
+  "name": "RHcrit per class (ASH-E-03/05, signs confirmed)",
+  "outputs": {
+   "VS_S": {
+    "0": 100.0,
+    "1": 97.027,
+    "5": 88.016,
+    "7": 85.014,
+    "10": 82.03,
+    "13": 80.484,
+    "15": 80.039,
+    "17": 79.912,
+    "20": 80.04,
+    "25": 80.0
+   },
+   "MR_R": {
+    "0": 100.0,
+    "1": 97.027,
+    "5": 88.016,
+    "7": 85.014,
+    "10": 85.0,
+    "13": 85.0,
+    "15": 85.0,
+    "17": 85.0,
+    "20": 85.0,
+    "25": 85.0
+   },
+   "dip_below_80_from_C": 15.324,
+   "dip_below_80_to_C": 19.386,
+   "dip_min_at_C": 17.104,
+   "dip_min_pct": 79.912
+  },
+  "published": {
+   "0": 100.0,
+   "5": 88.0,
+   "7": 85.0,
+   "10": 82.0,
+   "15": 80.0,
+   "17": 79.9,
+   "20": 80.0,
+   "src": "R2a-04 (rounded, INFERRED arithmetic)"
+  }
+ },
+ {
+  "id": "V05",
+  "name": "Mmax per class",
+  "outputs": {
+   "very_sensitive": {
+    "RH100_T20": 6.0,
+    "RH90_T20": 3.995,
+    "RH90_T5": 2.104
+   },
+   "sensitive": {
+    "RH100_T20": 5.3,
+    "RH90_T20": 3.045,
+    "RH90_T5": 1.266
+   },
+   "medium_resistant": {
+    "RH100_T20": 3.5,
+    "RH90_T20": 1.5,
+    "RH90_T5": 0.787
+   },
+   "resistant": {
+    "RH100_T20": 2.0,
+    "RH90_T20": 0.889,
+    "RH90_T5": 0.469
+   }
+  },
+  "published": {
+   "VS": 6.0,
+   "S": 5.3,
+   "MR": 3.5,
+   "R": 2.0,
+   "src": "R2a-09 (INFERRED arithmetic)"
+  }
+ },
+ {
+  "id": "V06",
+  "name": "Growth-rate denominator f(Ts,RHs), hours (W = 0); W = 1 multiplies by exp(0.14)",
+  "outputs": {
+   "23.0/85.0": 1420.8,
+   "20.0/97.0": 249.232,
+   "14.0/97.0": 317.641,
+   "20.0/100.0": 163.204,
+   "5.0/100.0": 418.92,
+   "1.0/100.0": 1251.5,
+   "20.0/97.0_W1": 286.685,
+   "exp(0.14)": 1.15027,
+   "f(50,100)": 87.525,
+   "max_increment_per_h_VS": 0.02285
+  }
+ },
+ {
+  "id": "V07",
+  "name": "Constant 20 C / 97 % surface, VS, k3 0.1",
+  "outputs": {
+   "hours_to_M1": 250,
+   "hours_to_M2": 375,
+   "hours_to_M3": 500,
+   "M_at_24h": 0.096,
+   "M_at_168h": 0.674,
+   "M_at_720h": 4.701,
+   "M_at_2160h": 5.504,
+   "M_at_8760h": 5.504,
+   "Mmax": 5.504
+  },
+  "check": {
+   "closed_form_f_over_k1_h": 249.232
+  }
+ },
+ {
+  "id": "V08",
+  "name": "Constant 23.0 C / 85 % surface, VS",
+  "outputs": {
+   "hours_to_M1": 1435,
+   "days_to_M1": 59.792,
+   "M_at_720h": 0.504,
+   "M_at_2160h": 1.933,
+   "M_at_8760h": 2.625,
+   "Mmax": 2.625
+  }
+ },
+ {
+  "id": "V09",
+  "name": "Class comparison, constant 22 C / 90 % (W per ASH-E-11)",
+  "outputs": {
+   "very_sensitive": {
+    "hours_to_M1": 662,
+    "hours_to_M3": 1339,
+    "M_at_720h": 1.175,
+    "M_at_2160h": 3.987,
+    "M_at_4320h": 4.0,
+    "M_at_8760h": 4.0,
+    "Mmax": 4.0
+   },
+   "sensitive": {
+    "hours_to_M1": 1322,
+    "hours_to_M3": 7159,
+    "M_at_720h": 0.546,
+    "M_at_2160h": 1.419,
+    "M_at_4320h": 2.411,
+    "M_at_8760h": 3.042,
+    "Mmax": 3.05
+   },
+   "medium_resistant": {
+    "hours_to_M1": null,
+    "hours_to_M3": null,
+    "M_at_720h": 0.066,
+    "M_at_2160h": 0.196,
+    "M_at_4320h": 0.388,
+    "M_at_8760h": 0.756,
+    "Mmax": 1.5
+   },
+   "resistant": {
+    "hours_to_M1": null,
+    "hours_to_M3": null,
+    "M_at_720h": 0.027,
+    "M_at_2160h": 0.08,
+    "M_at_4320h": 0.158,
+    "M_at_8760h": 0.308,
+    "Mmax": 0.889
+   }
+  }
+ },
+ {
+  "id": "V10",
+  "name": "Cycle 16 h 25 C/98 % + 8 h 15 C/73 %, VS",
+  "outputs": {
+   "0.1": {
+    "day_M1": 11.5,
+    "day_M3": 23.292,
+    "M_day150": 5.678,
+    "ratio_obs_micro_76d_over_M1": 6.609,
+    "ratio_obs_visible_90d_over_M3": 3.864
+   },
+   "1.0": {
+    "day_M1": 12.5,
+    "day_M3": 24.625,
+    "M_day150": 5.655,
+    "ratio_obs_micro_76d_over_M1": 6.08,
+    "ratio_obs_visible_90d_over_M3": 3.655
+   }
+  },
+  "published_observation": {
+   "pine sapwood microscopic": "~day 76",
+   "macroscopic": "~day 90",
+   "src": "R9a-07 (lab, inoculated)"
+  }
+ },
+ {
+  "id": "V11",
+  "name": "Decline after growth, 48 dry hours from M=2",
+  "outputs": {
+   "0.1": {
+    "1": 1.999867,
+    "6": 1.999202,
+    "7": 1.999202,
+    "24": 1.999202,
+    "25": 1.9991353,
+    "48": 1.9976012
+   },
+   "1.0": {
+    "1": 1.99867,
+    "6": 1.99202,
+    "7": 1.99202,
+    "24": 1.99202,
+    "25": 1.991353,
+    "48": 1.976012
+   }
+  }
+ },
+ {
+  "id": "V12",
+  "name": "Edge cases",
+  "outputs": {
+   "Ts=0.0,RH=100": [
+    "decline",
+    1.499867
+   ],
+   "Ts=-5,RH=100": [
+    "decline",
+    1.499867
+   ],
+   "Ts=1e-9,RH=100": [
+    "growth",
+    1.5
+   ],
+   "gap(None)": [
+    "paused_gap",
+    1.5,
+    3
+   ],
+   "Ts=50.5,RH=100": [
+    "held_hot",
+    1.5
+   ],
+   "Ts=-46": [
+    "decline",
+    1.499867
+   ],
+   "Ts=NaN": [
+    "paused_gap",
+    1.5
+   ],
+   "M=0 decline floor": [
+    "decline",
+    0.0
+   ],
+   "near cap 20C/100": [
+    "growth",
+    5.9990282
+   ],
+   "M>Mmax favourable": [
+    "growth",
+    5.4,
+    0
+   ],
+   "RHs clamp 20C/50% air at Ts 5": [
+    100.0,
+    true
+   ],
+   "RHcrit-100 guard Ts=1e-13": 6.0,
+   "L: air 65 C (e None)": [
+    "held_hot",
+    1.5,
+    1
+   ],
+   "L: air -50 C (e None)": [
+    "decline",
+    1.499867
+   ],
+   "E: probe 40 C, air out of Magnus (e None)": [
+    "held_air_out_of_range",
+    1.5
+   ],
+   "air invalid": [
+    "paused_gap",
+    1.5,
+    3
+   ]
+  }
+ },
+ {
+  "id": "V13",
+  "name": "Critical surface temperature",
+  "inputs": {
+   "e_hPa": "vapour_pressure(23.0, 55.0)",
+   "Td_C": 13.47
+  },
+  "outputs": {
+   "very_sensitive": 16.964,
+   "sensitive": 16.964,
+   "medium_resistant": 15.993,
+   "resistant": 15.993,
+   "VS_Td_-3C": {
+    "value": null,
+    "reason": "NO_GROWTH_TEMPERATURE"
+   },
+   "VS_air_20C_20pct": {
+    "value": null,
+    "reason": "NO_GROWTH_TEMPERATURE"
+   },
+   "VS_RH0": {
+    "value": null,
+    "reason": "INPUT_INVALID"
+   },
+   "VS_Td_below_-45": {
+    "value": null,
+    "reason": "OUT_OF_RANGE"
+   },
+   "VS_room_20C_50pct": 12.491,
+   "MR_room_20C_50pct": 11.695,
+   "root_uniqueness_scan_cases_with_>1_sign_change": 0,
+   "Td_-20..0_all_classes_no_root": true,
+   "VS_tolerance_band_low_high": [
+    14.873,
+    18.912
+   ]
+  }
+ },
+ {
+  "id": "V14",
+  "name": "Room f examples 20 C / 50 %, To 0 C",
+  "outputs": {
+   "0.5": {
+    "Ts": 10.0,
+    "RHs": 95.128
+   },
+   "0.7": {
+    "Ts": 14.0,
+    "RHs": 73.108
+   },
+   "0.8": {
+    "Ts": 16.0,
+    "RHs": 64.286
+   }
+  },
+  "check": {
+   "HA_docs_cf_2.0_to_f": 0.5,
+   "src": "R3-09, R8a-11 (f = 1/cf, self)"
+  }
+ },
+ {
+  "id": "V15",
+  "name": "C envelope: band 5..20 C, air 20 C / 60 %",
+  "outputs": {
+   "Td": 11.995,
+   "chosen_Ts": 11.995,
+   "chosen_dM": 0.0043281,
+   "dM_at_T_cold_5C": 0.0023871
+  }
+ },
+ {
+  "id": "V16",
+  "name": "Hourly aggregation (zero-order hold, time-weighted T and e)",
+  "inputs": {
+   "T_samples_rel_s": [
+    [
+     -600,
+     18.0
+    ],
+    [
+     1200,
+     22.0
+    ],
+    [
+     2700,
+     20.0
+    ]
+   ],
+   "RH_samples_rel_s": [
+    [
+     -900,
+     80.0
+    ],
+    [
+     1800,
+     50.0
+    ]
+   ]
+  },
+  "outputs": {
+   "t_mean": 20.167,
+   "e_mean": 15.22,
+   "rh_equiv": 64.581,
+   "accumulator_matches": true,
+   "naive_mean_RH_(forbidden)": 65.0,
+   "e_from_naive_mean_T_and_RH_hPa_(wrong)": 15.319,
+   "short_coverage_1500s_valid": false,
+   "stale_before_hour_valid": false,
+   "accumulator_matches_out_of_magnus_air_65C": true
+  }
+ },
+ {
+  "id": "V17",
+  "name": "Wood EMC (Hailwood-Horrobin, FPL coefficients)",
+  "outputs": {
+   "21.1C/80": 15.99,
+   "21.1C/85": 17.952,
+   "21.1C/50": 9.243,
+   "26.7C/80": 15.723,
+   "26.7C/95": 23.603,
+   "checked_21.1C/96 (outside Table 4-2)": null
+  },
+  "published": {
+   "21.1C/80": 16.0,
+   "21.1C/85": 17.9,
+   "21.1C/50": 9.2,
+   "26.7C/80": 15.7,
+   "26.7C/95": 23.6,
+   "src": "R5-03, R5-04 Table 4-2 (p. 4-3)"
+  }
+ },
+ {
+  "id": "V18",
+  "name": "Store round-trip at an hour boundary (series state)",
+  "outputs": {
+   "M_uninterrupted": "5.678020178046319",
+   "M_restored": "5.678020178046319",
+   "identical": true
+  }
+ },
+ {
+  "id": "V18b",
+  "name": "Mid-hour restart: accumulator + series JSON round-trip",
+  "outputs": {
+   "hours_closed": 6,
+   "valid_hours": 6,
+   "closed_hours_identical": true,
+   "M_uninterrupted": "0.0027959896904292624",
+   "M_restored": "0.0027959896904292624",
+   "identical": true
+  }
+ },
+ {
+  "id": "V19",
+  "name": "Calibrated f (calibration_update): 48 qualifying hours on 7 days + 9 excluded 5 K hours at f 0.5",
+  "outputs": {
+   "f_median": 0.705,
+   "status": "updated",
+   "qualifying_hours": 48,
+   "qualifying_days": 7,
+   "f_if_dT_filter_skipped_(wrong)": 0.7,
+   "47_hours_7_days": null,
+   "47_hours_status": "none",
+   "48_hours_6_days": null,
+   "6_days_status": "none"
+  }
+ },
+ {
+  "id": "V20",
+  "name": "RHcrit degC vs degF published forms: 64 sign patterns (constant term fixed +)",
+  "outputs": {
+   "best_pattern_C": [
+    -1,
+    1,
+    -1
+   ],
+   "best_pattern_F": [
+    -1,
+    1,
+    -1
+   ],
+   "grid_0.5C_41pts_best": 0.02705,
+   "grid_0.5C_41pts_second": 30.62,
+   "grid_0.01C_2001pts_best": 0.02705,
+   "grid_0.01C_2001pts_second": 30.635,
+   "F_form_at_68F": 80.013,
+   "F_form_at_44.6F": 84.996
+  }
+ },
+ {
+  "id": "V40",
+  "name": "Verdict function (ordinal band rank; D-04)",
+  "outputs": {
+   "room_ext_E1.5_calibrated": [
+    "watch",
+    null,
+    "calibrated"
+   ],
+   "room_interior_L=E=0.8": [
+    "low",
+    null,
+    "room_air"
+   ],
+   "bathroom_interior_L=E=0.5": [
+    "low",
+    null,
+    "room_air"
+   ],
+   "bathroom_ext_no_outdoor_L0.5": [
+    "uncertain",
+    null,
+    "bracket"
+   ],
+   "bathroom_ext_no_outdoor_L2.5": [
+    "elevated",
+    "at_least",
+    "bracket"
+   ],
+   "crawl_L2.5_C_None": [
+    "elevated",
+    "at_least",
+    "bracket"
+   ],
+   "crawl_L3.5_C_None": [
+    "high",
+    "at_least",
+    "bracket"
+   ],
+   "crawl_L2.5_C3.5": [
+    "elevated",
+    "at_least",
+    "bracket"
+   ],
+   "crawl_L1.5_C2.5": [
+    "watch",
+    "at_least",
+    "bracket"
+   ],
+   "crawl_L0.5_C0.8": [
+    "low",
+    "bounded",
+    "bracket"
+   ],
+   "crawl_L0.5_C1.5": [
+    "uncertain",
+    null,
+    "bracket"
+   ],
+   "crawl_L3.2_C3.6": [
+    "high",
+    null,
+    "bracket"
+   ],
+   "attic_L0.5_C0.8_no_probe": [
+    "uncertain",
+    null,
+    "bracket"
+   ],
+   "attic_probe_E0.5": [
+    "low",
+    null,
+    "measured"
+   ],
+   "below_grade_L0.5_C_None": [
+    "uncertain",
+    null,
+    "bracket"
+   ],
+   "room_on_slab_L0.5_C0.7": [
+    "low",
+    "bounded",
+    "bracket"
+   ],
+   "L_None": [
+    "unavailable",
+    null,
+    null
+   ],
+   "room_ext_outdoor_lost_4h_storedE0.4_L0.5": [
+    "uncertain",
+    null,
+    "bracket"
+   ],
+   "room_ext_outdoor_lost_4h_storedE0.4_L2.5": [
+    "elevated",
+    "at_least",
+    "bracket"
+   ],
+   "crawl_stale_probe_storedE3.5_L0.5_C_unavailable": [
+    "uncertain",
+    null,
+    "bracket"
+   ],
+   "crawl_L0.5_partial_C0.5": [
+    "uncertain",
+    null,
+    "bracket"
+   ],
+   "below_grade_L0.5_collapsed_C0.5": [
+    "uncertain",
+    null,
+    "bracket"
+   ],
+   "room_ground_not_sure_kind": {
+    "path": "bracket",
+    "attic": false,
+    "ground_coupled": true
+   },
+   "room_ground_not_sure_L0.5_C_None": [
+    "uncertain",
+    null,
+    "bracket"
+   ],
+   "room_ground_not_sure_L0.5_C0.7": [
+    "low",
+    "bounded",
+    "bracket"
+   ],
+   "deleted_rule3_branch_reachable_band_pairs": 0,
+   "exhaustive_verdict_low_bounded_check": {
+    "cases": 2940,
+    "low_bounded_outputs": 270,
+    "violations": 0
+   },
+   "M=1.0_band": "low",
+   "M=3.0_band": "elevated",
+   "M=3.5_shifted": "elevated",
+   "near_boundary_M1.6": true,
+   "near_boundary_M1.5": false,
+   "string_compare_pitfall_elevated>=watch": false
+  }
+ },
+ {
+  "id": "V41",
+  "name": "Wet 2000 h (20 C/97 %) then moderate 2000 h (20 C/85 %) then dry 720 h (20 C/70 %)",
+  "outputs": {
+   "M_after_wet": 5.504,
+   "Mmax_moderate": 2.616,
+   "RHcrit_20C": 80.04,
+   "M_during_moderate": {
+    "1": 5.5039177,
+    "720": 5.5039177,
+    "2000": 5.5039177
+   },
+   "band_after_moderate": "high",
+   "M_after_720h_dry": 5.457,
+   "band_after_dry": "high"
+  }
+ },
+ {
+  "id": "V42",
+  "name": "HA down 11:00-12:20; last sample 10:50",
+  "outputs": {
+   "hour11_valid_without_cut_(wrong)": true,
+   "hour11_valid_with_cut": false,
+   "hour11_coverage_with_cut_s": 0.0,
+   "hour12_valid_with_cut": true,
+   "hour12_coverage_with_cut_s": 2400.0,
+   "hour10_valid_with_cut": true
+  }
+ },
+ {
+  "id": "V43",
+  "name": "Backfill of a steady sensor (6 h, refresh every 50 min, unchanged value)",
+  "outputs": {
+   "live_valid_hours": 6,
+   "backfill_last_reported_ts_(normative_Part2_H)": 6,
+   "backfill_last_reported_NULL_(no_later_report)": 2,
+   "backfill_hold_to_24h_(documentation_only_not_product_behaviour)": 6,
+   "steady_sensor_ambiguous_hours": 4,
+   "silent_then_rereport_(documentation)": {
+    "live_valid_hours": 4,
+    "backfill_valid_hours": 6,
+    "ambiguous_hours": 4,
+    "mismatched_hours_outside_ambiguous": 0
+   }
+  }
+ },
+ {
+  "id": "V44",
+  "name": "12 weeks constant 25 C / 95 %, all classes (vs ASH-E note: 5.125 / 2.685 / 0.439 / 0.195)",
+  "outputs": {
+   "very_sensitive": 5.125,
+   "sensitive": 2.685,
+   "medium_resistant": 0.439,
+   "resistant": 0.195
+  }
+ },
+ {
+  "id": "V45",
+  "name": "RHcrit dip / plateau-step influence on the critical temperature (VS)",
+  "outputs": {
+   "generic_e_literal": 16.964,
+   "generic_e_flat80": 16.946,
+   "max_dip_effect_K_over_Td_0..35": 0.017,
+   "at_Td_C": 13.62,
+   "plateau_step_max_effect_K": {
+    "very_sensitive": 0.0081,
+    "medium_resistant": 0.0024
+   }
+  }
+ },
+ {
+  "id": "V21",
+  "name": "Room-air series is a floor only between max(Td, ~1 C) and air T",
+  "outputs": {
+   "air20_90_Td": 18.308,
+   "air20_90_L_favourable": true,
+   "surface_-2C_favourable": false,
+   "air22_95_Td": 21.161,
+   "dM_L_22C_95": 0.0032046,
+   "dM_surface_2C_100": 0.0012802,
+   "ratio_2C_over_L": 0.399,
+   "monotone_scan_cases": 3000,
+   "monotone_violations": 0
+  }
+ },
+ {
+  "id": "V22",
+  "name": "W1 generic state 23.0 C / 55 %, surface 18 C",
+  "outputs": {
+   "e_hPa": 15.414,
+   "Td": 13.47,
+   "RHs_nominal": 74.856,
+   "Ts_at_RHs80": 16.946,
+   "vendor_0.2C_2pct": {
+    "RHs": [
+     71.266,
+     78.522
+    ],
+    "Ts_at_80": [
+     16.173,
+     17.703
+    ],
+    "Td": [
+     12.717,
+     14.207
+    ]
+   },
+   "default_0.6C_5pct": {
+    "RHs": [
+     65.62,
+     84.672
+    ],
+    "Ts_at_80": [
+     14.884,
+     18.907
+    ],
+    "Td": [
+     11.462,
+     15.378
+    ]
+   },
+   "RH_only_+-5": [
+    68.051,
+    81.661
+   ],
+   "surface_err_+-1.0": [
+    70.315,
+    79.729
+   ],
+   "surface_err_+-1.5": [
+    68.16,
+    82.298
+   ],
+   "surface_err_+-3.0": [
+    62.13,
+    90.58
+   ]
+  }
+ },
+ {
+  "id": "V23",
+  "name": "W2 room 21 C / 50 %",
+  "inputs": {
+   "Td": 10.175,
+   "Ts_at_80": 13.562
+  },
+  "outputs": {
+   "To-5.0_f0.82": {
+    "Ts": 16.32,
+    "RHs": 66.994,
+    "tol": [
+     59.548,
+     74.609
+    ]
+   },
+   "To-5.0_f0.7": {
+    "Ts": 13.2,
+    "RHs": 81.907,
+    "tol": [
+     72.165,
+     92.021
+    ]
+   },
+   "To-5.0_f0.5": {
+    "Ts": 8.0,
+    "RHs": 100.0,
+    "tol": [
+     100.0,
+     100.0
+    ]
+   },
+   "To5.0_f0.82": {
+    "Ts": 18.12,
+    "RHs": 59.789,
+    "tol": [
+     53.127,
+     66.608
+    ]
+   },
+   "To5.0_f0.7": {
+    "Ts": 16.2,
+    "RHs": 67.507,
+    "tol": [
+     59.457,
+     75.871
+    ]
+   },
+   "To5.0_f0.5": {
+    "Ts": 13.0,
+    "RHs": 82.983,
+    "tol": [
+     71.977,
+     94.699
+    ]
+   }
+  }
+ },
+ {
+  "id": "V24",
+  "name": "Ground-coupled C vs T_g, room 21 C / 50 % (Td 10.18), outdoor missing",
+  "outputs": {
+   "-3.0": {
+    "t_cold": -3.0,
+    "collapsed_to_L": false,
+    "partial": true,
+    "M_C_30d": 4.554,
+    "M_L_30d": 0.0,
+    "possible_binary": true
+   },
+   "8.0": {
+    "t_cold": 8.0,
+    "collapsed_to_L": false,
+    "partial": true,
+    "M_C_30d": 4.554,
+    "M_L_30d": 0.0,
+    "possible_binary": true
+   },
+   "27.0": {
+    "t_cold": 21.0,
+    "collapsed_to_L": true,
+    "partial": true,
+    "M_C_30d": 0.0,
+    "M_L_30d": 0.0,
+    "possible_binary": false
+   }
+  },
+  "note": "outdoor missing -> partial bound; verdict treats C as unavailable; a collapsed C counts as 'from L alone' (never low)"
+ },
+ {
+  "id": "V25",
+  "name": "Range handling: To -50, probe 70, attic air 65, attic air -50",
+  "outputs": {
+   "To-50_Ti20_f0.70_Ts": -1.0,
+   "E_outcome": "decline",
+   "E_M": 0.999867,
+   "probe70_outcome": "held_hot",
+   "probe70_M": 1.0,
+   "probe70_held_hours": 1,
+   "attic_air65_C_outcome": "held_air_out_of_range",
+   "attic_air65_C_M": 1.0,
+   "attic_air-50_C_outcome": "decline",
+   "attic_air-50_C_M": 0.999867,
+   "Ts-50_outcome": "decline"
+  }
+ },
+ {
+  "id": "V26",
+  "name": "Learned T_g, 36-day gap at the trough (mean 10 C)",
+  "outputs": {
+   "5.0": {
+    "plain_365d_window_bias_K": 0.535,
+    "harmonic_bias_K": 0.0,
+    "span_days": 401,
+    "max_gap": 36
+   },
+   "10.0": {
+    "plain_365d_window_bias_K": 1.07,
+    "harmonic_bias_K": -0.0,
+    "span_days": 401,
+    "max_gap": 36
+   },
+   "15.0": {
+    "plain_365d_window_bias_K": 1.605,
+    "harmonic_bias_K": 0.0,
+    "span_days": 401,
+    "max_gap": 36
+   },
+   "20.0": {
+    "plain_365d_window_bias_K": 2.141,
+    "harmonic_bias_K": -0.0,
+    "span_days": 401,
+    "max_gap": 36
+   },
+   "364_days": {
+    "value": null,
+    "reason": "fewer than 365 valid days"
+   },
+   "50_day_gap": "fewer than 365 valid days",
+   "north_vs_south_twin": [
+    10.0,
+    10.0
+   ]
+  }
+ },
+ {
+  "id": "V27",
+  "name": "Calibration error, persistence; frost point vs dew point",
+  "outputs": {
+   "dT10_air_only": [
+    0.64,
+    0.76
+   ],
+   "dT10_air_and_probe": [
+    0.58,
+    0.82
+   ],
+   "dT20_air_only": [
+    0.67,
+    0.73
+   ],
+   "dT20_air_and_probe": [
+    0.64,
+    0.76
+   ],
+   "persist": {
+    "first_f": 0.7,
+    "after_mild_month_status": "kept",
+    "f_kept": 0.7,
+    "qualifying_hours_mild": 0
+   },
+   "day_only_excluded": "none",
+   "frost": {
+    "5.0/60.0": {
+     "Td": -2.13,
+     "Tfrost": -1.878
+    },
+    "-5.0/80.0": {
+     "Td": -7.917,
+     "Tfrost": -7.014
+    },
+    "-10.0/90.0": {
+     "Td": -11.329,
+     "Tfrost": -10.067
+    },
+    "Ts=-2.0 at air 5/60": true,
+    "Ts=-2.0 dew-only test": false
+   }
+  }
+ },
+ {
+  "id": "V28",
+  "name": "Crawl cold bound with joist and room-above candidates",
+  "outputs": {
+   "Tg15.0_aboveNone": {
+    "t_cold": 15.0,
+    "parts": {
+     "air": 24.0,
+     "T_g": 15.0,
+     "joist": 19.0
+    }
+   },
+   "Tg22.0_aboveNone": {
+    "t_cold": 19.0,
+    "parts": {
+     "air": 24.0,
+     "T_g": 22.0,
+     "joist": 19.0
+    }
+   },
+   "Tg22.0_above20.0": {
+    "t_cold": 19.0,
+    "parts": {
+     "air": 24.0,
+     "T_g": 22.0,
+     "joist": 19.0,
+     "room_above": 20.0
+    }
+   },
+   "winter_Tcrawl12_Tg15_To0": {
+    "t_cold": 6.0,
+    "parts": {
+     "air": 12.0,
+     "T_f": 6.0,
+     "T_g": 15.0
+    }
+   }
+  }
+ },
+ {
+  "id": "V29",
+  "name": "Probe frozen rule; NEAR_GRADE_COLDER persistence",
+  "outputs": {
+   "stuck_probe_air_cycles_3K": true,
+   "steady_space_all_still": false,
+   "under_24h": false,
+   "flag_toggle_TFTF": false,
+   "flag_raise_TTT": true,
+   "flag_hold_on_TTF": true
+  }
+ },
+ {
+  "id": "V46",
+  "name": "M_L > M_C is possible (timer reset; k1 switch)",
+  "outputs": {
+   "timer_reset_VS_k3_0.1": {
+    "hour1_L": "decline",
+    "hour1_C": "growth",
+    "hour1_C_dM": 0.0,
+    "M_L": 2.0,
+    "M_C": 1.999202,
+    "M_L_minus_M_C": 0.000798,
+    "per_reset_bound_0.00798_k3": 0.000798
+   },
+   "k1_switch_S_50C_100pct": {
+    "M_L": 1.0047407,
+    "M_C": 1.0038338,
+    "M_L_minus_M_C": 0.000907
+   }
+  }
+ },
+ {
+  "id": "V47",
+  "name": "RHcrit join step and warmest root of the critical temperature",
+  "outputs": {
+   "VS_step_at_20C": 0.04,
+   "MR_step_at_7C": 0.01419,
+   "VS_sign_changes_RHs20_80.02": [
+    19.996,
+    20.0,
+    20.004
+   ],
+   "VS_critical_T_warmest": 20.004,
+   "MR_sign_changes_RHs7_85.007": [
+    6.9984,
+    7.0,
+    7.0012
+   ],
+   "MR_critical_T_warmest": 7.001
+  }
+ },
+ {
+  "id": "V48",
+  "name": "f model, neutral cf (2.0 = HA docs example [R8a-11]; 1.25); mold_indicator parity",
+  "inputs": {
+   "Ti": 20.0,
+   "RH": 50.0,
+   "To": 0.0
+  },
+  "outputs": {
+   "2.0": {
+    "f": 0.5,
+    "Ts": 10.0,
+    "RHs": 95.128,
+    "MI_before_int": 95.128,
+    "MI_state": 95
+   },
+   "1.25": {
+    "f": 0.8,
+    "Ts": 16.0,
+    "RHs": 64.286,
+    "MI_before_int": 64.286,
+    "MI_state": 64
+   },
+   "parity_max_abs_diff_pct_20000_random": 7.105427357601002e-14
+  }
+ },
+ {
+  "id": "V49",
+  "name": "Dew-point parity vs a degF mold_indicator attribute",
+  "outputs": {
+   "max_abs_diff_K_20000_random": 0.002778,
+   "tolerance_K": 0.002778
+  }
+ },
+ {
+  "id": "V50",
+  "name": "Hours to M >= 1, constant 20 C surface, VS, from M = 0",
+  "outputs": {
+   "85.0": 1578,
+   "90.0": 707,
+   "95.0": 333,
+   "100.0": 164
+  }
+ }
+]

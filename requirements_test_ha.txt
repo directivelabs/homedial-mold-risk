@@ -1,0 +1,7 @@
+# Home Assistant glue tests (tests/ha) on the minimum supported release (CLAUDE.md §0, §6).
+# pytest-homeassistant-custom-component 0.13.294 pins homeassistant 2025.11.0 (Python 3.13).
+# pycares 5 breaks the aiodns release that HA 2025.11.0 pins, so it is held below 5.
+pytest-homeassistant-custom-component==0.13.294
+pycares<5
+hypothesis==6.168.3
+mpmath==1.4.1

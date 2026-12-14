@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # requirements_test_ha.txt holds pycares below 5: pycares 5 breaks the aiodns release
+      # that Home Assistant 2025.11.0 (the declared minimum) pins.
+      - dependency-name: pycares
+        versions: [">=5"]
+      # requirements_test_ha.txt pins the harness release that pins Home Assistant 2025.11.0,
+      # the declared minimum (CLAUDE.md §0, §6). The "HA latest" CI job upgrades it on every run.
+      - dependency-name: pytest-homeassistant-custom-component
+      - dependency-name: homeassistant

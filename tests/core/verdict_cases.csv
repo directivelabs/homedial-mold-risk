@@ -1,0 +1,78 @@
+id,space_type,exterior_surface,ground_contact,probe_valid,e_method,m_l,m_e,m_c,c_status,shifted,state,qualifier,band_source,reason,note
+V40.room_ext_E1.5_calibrated,room,yes,none,0,calibrated,1.2,1.5,2.4,full,0,watch,,calibrated,calibrated_estimate,rule 3: band(E) with E's method
+V40.room_interior_L=E=0.8,room,no,none,0,room_air,0.8,0.8,,unavailable,0,low,,room_air,interior_room_air,interior room: E = L
+V40.bathroom_interior_L=E=0.5,bathroom,no,none,0,room_air,0.5,0.5,,unavailable,0,low,,room_air,interior_room_air,interior bathroom
+V40.bathroom_ext_no_outdoor_L0.5,bathroom,yes,none,0,,0.5,,,unavailable,0,uncertain,,bracket,bracket_uncertain,no outdoor: no E and no C (V-7)
+V40.bathroom_ext_no_outdoor_L2.5,bathroom,yes,none,0,,2.5,,,unavailable,0,elevated,at_least,bracket,bracket_at_least,band(L) >= watch
+V40.crawl_L2.5_C_None,crawl_space,,,0,,2.5,,,unavailable,0,elevated,at_least,bracket,bracket_at_least,rule 4
+V40.crawl_L3.5_C_None,crawl_space,,,0,,3.5,,,unavailable,0,high,at_least,bracket,bracket_at_least,rule 4
+V40.crawl_L2.5_C3.5,crawl_space,,,0,,2.5,,3.5,full,0,elevated,at_least,bracket,bracket_at_least,rule 5b
+V40.crawl_L1.5_C2.5,crawl_space,,,0,,1.5,,2.5,full,0,watch,at_least,bracket,bracket_at_least,rule 5b
+V40.crawl_L0.5_C0.8,crawl_space,,,0,,0.5,,0.8,full,0,low,bounded,bracket,bracket_bounded,rule 5a low
+V40.crawl_L0.5_C1.5,crawl_space,,,0,,0.5,,1.5,full,0,uncertain,,bracket,bracket_uncertain,rule 5c
+V40.crawl_L3.2_C3.6,crawl_space,,,0,,3.2,,3.6,full,0,high,,bracket,bracket_agree,rule 5a non-low
+V40.attic_L0.5_C0.8_no_probe,attic,,,0,,0.5,,0.8,full,0,uncertain,,bracket,attic_needs_probe,rule 6
+V40.attic_probe_E0.5,attic,,,1,measured,0.5,0.5,0.9,full,0,low,,measured,measured_surface,rule 2 overrides rule 6
+V40.below_grade_L0.5_C_None,below_grade,,,0,,0.5,,,unavailable,0,uncertain,,bracket,bracket_uncertain,rule 4
+V40.room_on_slab_L0.5_C0.7,room,no,slab,0,,0.5,,0.7,full,0,low,bounded,bracket,bracket_bounded,slab room is bracket path
+V40.L_None,room,yes,none,0,,,0.5,0.5,full,0,unavailable,,,not_valid,rule 1
+V40.room_ext_outdoor_lost_storedE0.4_L0.5,room,yes,none,0,,0.5,0.4,,unavailable,0,uncertain,,bracket,bracket_uncertain,stored M_E not passed
+V40.room_ext_outdoor_lost_storedE0.4_L2.5,room,yes,none,0,,2.5,0.4,,unavailable,0,elevated,at_least,bracket,bracket_at_least,stored M_E not passed
+V40.crawl_stale_probe_storedE3.5_L0.5,crawl_space,,,0,,0.5,3.5,,unavailable,0,uncertain,,bracket,bracket_uncertain,stale probe: no method this hour
+V40.crawl_L0.5_partial_C0.5,crawl_space,,,0,,0.5,,0.5,partial,0,uncertain,,bracket,bracket_uncertain,partial C passed as None
+V40.below_grade_L0.5_collapsed_C0.5,below_grade,,,0,,0.5,,0.5,collapsed,0,uncertain,,bracket,bracket_uncertain,collapsed C passed as None
+V40.room_ground_not_sure_L0.5_C_None,room,no,not_sure,0,,0.5,,,unavailable,0,uncertain,,bracket,bracket_uncertain,not_sure is ground-coupled
+V40.room_ground_not_sure_L0.5_C0.7,room,no,not_sure,0,,0.5,,0.7,full,0,low,bounded,bracket,bracket_bounded,not_sure is ground-coupled
+V-1.a,crawl_space,,,0,,0.5,,0.8,full,0,low,bounded,bracket,bracket_bounded,same band low -> bounded
+V-1.b,crawl_space,,,0,,1.5,,1.8,full,0,watch,,bracket,bracket_agree,same band watch
+V-1.c,below_grade,,,0,,2.5,,2.2,full,0,elevated,,bracket,bracket_agree,same band elevated
+V-1.d,garage,,,0,,3.5,,3.9,full,0,high,,bracket,bracket_agree,same band high
+V-2.a,crawl_space,,,0,,1.5,,0.5,full,0,watch,at_least,bracket,bracket_at_least,M_L > M_C is possible (V46)
+V-2.b,below_grade,,,0,,2.5,,3.5,full,0,elevated,at_least,bracket,bracket_at_least,bands differ
+V-2.c,garage,,,0,,3.5,,0.5,full,0,high,at_least,bracket,bracket_at_least,bands differ
+V-4.a,crawl_space,,,0,,0.5,,2.5,full,0,uncertain,,bracket,bracket_uncertain,L low and C higher
+V-4.b,below_grade,,,0,,0.8,,3.2,full,0,uncertain,,bracket,bracket_uncertain,L low and C high
+V-5.a,below_grade,,,0,,0.5,,,unavailable,0,uncertain,,bracket,bracket_uncertain,no T_g: C unavailable
+V-5.b,room,no,slab,0,,0.5,,0.4,partial,0,uncertain,,bracket,bracket_uncertain,partial C passed as None
+V-5.c,room,yes,below_grade,0,,0.5,,0.4,collapsed,0,uncertain,,bracket,bracket_uncertain,collapsed C passed as None
+V-5.d,garage,,,0,,0.5,,0.4,partial,0,uncertain,,bracket,bracket_uncertain,garage partial C
+V-5.e,crawl_space,,,0,,0.5,,0.4,partial,0,uncertain,,bracket,bracket_uncertain,crawl partial C
+V-6.a,attic,,,0,,0.5,,0.5,full,0,uncertain,,bracket,attic_needs_probe,L = C = low still not low
+V-6.b,attic,,,0,,0.5,,,unavailable,0,uncertain,,bracket,bracket_uncertain,no outdoor: C unavailable
+V-6.c,attic,,,0,,0.5,,0.8,full,1,uncertain,,bracket,attic_needs_probe,shifted bands
+V-6.d,attic,,,0,,1.5,,1.7,full,0,watch,,bracket,bracket_agree,not low: stays
+V-7.a,room,yes,none,0,,0.5,,,unavailable,0,uncertain,,bracket,bracket_uncertain,no outdoor and no probe
+V-7.b,room,not_sure,none,0,,0.9,,,unavailable,0,uncertain,,bracket,bracket_uncertain,not_sure counts as exterior
+V-7.c,bathroom,yes,none,0,,1.5,,,unavailable,0,watch,at_least,bracket,bracket_at_least,band(L) >= watch
+V-7.d,room,yes,none,0,,3.5,,,unavailable,0,high,at_least,bracket,bracket_at_least,band(L) >= watch
+V-8.a,room,no,none,0,room_air,1.0,1.0,,unavailable,0,low,,room_air,interior_room_air,M = 1.00 is low
+V-8.b,room,no,none,0,room_air,1.0001,1.0001,,unavailable,0,watch,,room_air,interior_room_air,just above 1
+V-8.c,room,no,none,0,room_air,2.0,2.0,,unavailable,0,watch,,room_air,interior_room_air,M = 2.00 is watch
+V-8.d,room,no,none,0,room_air,3.0,3.0,,unavailable,0,elevated,,room_air,interior_room_air,M = 3.00 is elevated
+V-8.e,room,no,none,0,room_air,3.0001,3.0001,,unavailable,0,high,,room_air,interior_room_air,just above 3
+V-9.a,room,no,none,0,room_air,1.1,1.1,,unavailable,0,watch,,room_air,interior_room_air,no hysteresis: up
+V-9.b,room,no,none,0,room_air,0.9,0.9,,unavailable,0,low,,room_air,interior_room_air,no hysteresis: down
+V-9.c,room,no,none,0,room_air,1.1,1.1,,unavailable,0,watch,,room_air,interior_room_air,no hysteresis: up again
+V-10.a,crawl_space,,,0,,1.5,,1.8,full,1,low,bounded,bracket,bracket_bounded,shifted: edge at 2
+V-10.b,crawl_space,,,0,,2.5,,2.5,full,1,watch,,bracket,bracket_agree,shifted: watch is 2-3
+V-10.c,garage,,,0,,3.5,,3.9,full,1,elevated,,bracket,bracket_agree,shifted: elevated is 3-4
+V-10.d,attic,,,0,,4.5,,4.6,full,1,high,,bracket,bracket_agree,shifted: high above 4
+V-10.e,crawl_space,,,0,,1.5,,1.8,full,0,watch,,bracket,bracket_agree,unshifted contrast
+V-11.a,attic,,,1,measured,0.5,0.5,0.9,full,0,low,,measured,measured_surface,probe overrides rule 6
+V-11.b,room,yes,none,1,measured,0.5,0.5,,unavailable,0,low,,measured,measured_surface,probe overrides V-7
+V-11.c,below_grade,,,1,measured,0.5,0.4,,unavailable,0,low,,measured,measured_surface,probe overrides rule 7
+V-11.d,crawl_space,,,1,measured,0.5,2.5,0.5,full,0,elevated,,measured,measured_surface,band(E) wins
+V-12.a,room,yes,none,0,,0.5,0.4,,unavailable,0,uncertain,,bracket,bracket_uncertain,stored E 0.4 not passed
+V-12.b,room,yes,none,0,,2.5,0.4,,unavailable,0,elevated,at_least,bracket,bracket_at_least,stored E 0.4 not passed
+V-12.c,crawl_space,,,0,,0.5,3.5,,unavailable,0,uncertain,,bracket,bracket_uncertain,stale probe stored E 3.5
+V-12.d,crawl_space,,,0,,0.5,,0.5,partial,0,uncertain,,bracket,bracket_uncertain,partial C
+V-12.e,crawl_space,,,0,,0.5,,0.5,collapsed,0,uncertain,,bracket,bracket_uncertain,collapsed C
+V-12.f,attic,,,0,,0.5,,0.5,paused,0,uncertain,,bracket,bracket_uncertain,paused C
+V-12.g,crawl_space,,,0,,0.5,0.3,0.7,full,0,low,bounded,bracket,bracket_bounded,stored E 0.3 ignored; full C used
+V-13.a,room,no,not_sure,0,,0.5,,,unavailable,0,uncertain,,bracket,bracket_uncertain,not_sure: bracket
+V-13.b,room,no,not_sure,0,,0.5,,0.7,full,0,low,bounded,bracket,bracket_bounded,not_sure: bracket
+V-13.c,bathroom,not_sure,none,0,calibrated,0.6,0.5,0.9,full,0,low,,calibrated,calibrated_estimate,exterior not_sure is exterior-surface
+V-13.d,room,not_sure,not_sure,0,,0.5,0.5,0.7,full,0,low,bounded,bracket,bracket_bounded,ground not_sure wins over exterior
+R3.a,room,yes,none,0,room_air,0.5,0.5,0.4,collapsed,0,low,,room_air,outdoor_not_colder_room_air,To >= Ti: E = L
+R3.b,room,yes,none,0,design,0.5,0.5,0.9,full,0,low,,design,design_estimate,design preset
+R3.c,bathroom,yes,none,0,design,0.5,2.5,2.8,full,0,elevated,,design,design_estimate,band(E) over band(L)

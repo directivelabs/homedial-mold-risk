@@ -1,0 +1,1185 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Homedial Mold Risk estimates surface mold-growth risk over time from your temperature and humidity sensors. It gives advice only and controls no device. This is a moisture-risk estimate from sensors, not a mold test. It cannot see inside walls. A professional inspection is the reliable check. If you can already see mold, this estimate does not matter. Sampling is usually unnecessary when growth is visible. Find and fix the moisture source. More in the [README]({readme_url}). Use is subject to the [Directive Labs Terms of Service]({terms_url}).",
+        "data": {
+          "name": "Site name",
+          "outdoor_temperature": "Outdoor temperature source",
+          "outdoor_humidity": "Outdoor humidity",
+          "ground_reference": "Ground reference temperature",
+          "ground_reference_unit": "Ground reference unit",
+          "tolerance_rh": "Humidity sensor tolerance",
+          "tolerance_t": "Temperature sensor tolerance"
+        },
+        "data_description": {
+          "name": "Shown as the site device name.",
+          "outdoor_temperature": "Any outdoor temperature sensor or any weather integration. Needed for cold-surface estimates in rooms with a wall, ceiling or floor facing outdoors or an unheated space. A shaded outdoor sensor on site is better than a weather service if you have one.",
+          "outdoor_humidity": "Optional. Used only for the outdoor-air comparisons. If a weather entity is chosen and this is empty, its humidity is used.",
+          "ground_reference": "Your area's long-term annual average air temperature. Your national weather service publishes climate normals for nearby stations. Leave empty to learn it from a year of outdoor data.",
+          "ground_reference_unit": "The unit of the ground reference you entered.",
+          "tolerance_rh": "From one independent chamber test of consumer sensors, done at two humidity levels only. Used only for the tolerance range shown next to some values, never for the index.",
+          "tolerance_t": "From the same chamber test. Used only for the tolerance range shown next to some values, never for the index."
+        }
+      },
+      "reconfigure": {
+        "description": "Change the site's outdoor sources and ground reference.",
+        "data": {
+          "outdoor_temperature": "Outdoor temperature source",
+          "outdoor_humidity": "Outdoor humidity",
+          "ground_reference": "Ground reference temperature",
+          "ground_reference_unit": "Ground reference unit"
+        },
+        "data_description": {
+          "outdoor_temperature": "Any outdoor temperature sensor or any weather integration.",
+          "outdoor_humidity": "Optional. Used only for the outdoor-air comparisons.",
+          "ground_reference": "Your area's long-term annual average air temperature. Leave empty to learn it from a year of outdoor data.",
+          "ground_reference_unit": "The unit of the ground reference you entered."
+        }
+      }
+    },
+    "error": {
+      "name_length": "The name is empty or too long.",
+      "invalid_temperature_source": "This entity does not report a usable temperature (unit must be °C, °F or K).",
+      "invalid_humidity_source": "This entity does not report humidity in %.",
+      "ground_reference_out_of_range": "This ground reference is outside the plausible range for an outdoor temperature."
+    },
+    "abort": {
+      "reconfigure_successful": "Saved. The site was reloaded."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Freshness limits, warm-up and display options for the whole site.",
+        "data": {
+          "stale_sensor": "Stale limit, indoor sensors and probes (hours)",
+          "stale_outdoor": "Stale limit, outdoor and weather (hours)",
+          "frozen_limit": "Frozen limit (hours)",
+          "probe_frozen_movement": "Probe-frozen movement",
+          "warmup_from_statistics": "Warm-up from long-term statistics at first setup",
+          "agency_reference": "Air-humidity reference shown as an attribute",
+          "detailed_diagnostics": "Detailed diagnostics",
+          "tolerance_rh": "Default humidity sensor tolerance",
+          "tolerance_t": "Default temperature sensor tolerance"
+        },
+        "data_description": {
+          "stale_sensor": "A sensor that has not reported for longer than this is ignored until it reports again. Some sensors report only about once an hour when values are steady.",
+          "stale_outdoor": "Weather sources often refresh hourly or more slowly.",
+          "frozen_limit": "A sensor whose value has not changed for longer than this, while conditions around it did, is treated as stuck.",
+          "probe_frozen_movement": "For a non-changing probe to count as stuck, the room air or the outdoor temperature must have moved by more than this.",
+          "warmup_from_statistics": "Approximate. Averaging humidity from hourly statistics introduces an error whose size is not known.",
+          "agency_reference": "These are AIR humidity guidance values, not surface or mold thresholds. Equivalents in other countries were not researched.",
+          "detailed_diagnostics": "Detailed diagnostics include hourly data that can reveal your approximate location and when the home is occupied. Only enable this to share with a maintainer you trust.",
+          "tolerance_rh": "Used only for tolerance ranges, never for the index.",
+          "tolerance_t": "Used only for tolerance ranges, never for the index."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "space": {
+      "entry_type": "Space",
+      "initiate_flow": {
+        "user": "Add space",
+        "reconfigure": "Reconfigure space"
+      },
+      "step": {
+        "user": {
+          "description": "What kind of space is this? This choice cannot be changed later.",
+          "data": {
+            "space_type": "Space type"
+          }
+        },
+        "sensors": {
+          "description": "Name the space and choose its air sensors. You can assign an area on the device page afterwards.",
+          "data": {
+            "name": "Space name",
+            "air_temperature": "Air temperature",
+            "air_humidity": "Air humidity"
+          }
+        },
+        "details": {
+          "description": "Details that decide which surfaces need a cautious estimate.",
+          "data": {
+            "exterior_surface": "Does any wall, ceiling or floor of this room face outdoors or an unheated space (attic, crawl space, garage, open area under the floor)?",
+            "ground_contact": "Ground contact",
+            "wall_covering": "Below-ground walls",
+            "crawl_type": "Crawl space type",
+            "room_above": "Room above",
+            "attic_type": "Attic type",
+            "joist_offset": "Joist offset"
+          },
+          "data_description": {
+            "exterior_surface": "Not sure is treated as yes. It can only add the cold-surface check.",
+            "ground_contact": "Does any wall or the floor of this room touch the ground? Not sure is treated as below grade, the cautious choice.",
+            "wall_covering": "Not sure is treated as covered.",
+            "crawl_type": "Raised-floor, pier or skirted under-floor spaces choose vented.",
+            "room_above": "Optional. The room above this crawl space; its air temperature can bound the subfloor.",
+            "attic_type": "Not sure is allowed.",
+            "joist_offset": "How much cooler than the crawl air the joists may be when it is not colder outdoors. The default comes from one vented crawl space study."
+          }
+        },
+        "surface": {
+          "description": "Optional surface sensors and context. A probe on the coldest surface replaces every estimate.",
+          "data": {
+            "spot_preset": "Spot to watch",
+            "probe": "Surface temperature probe",
+            "duct_probe": "Duct surface probe",
+            "wood_mc": "Wood moisture sensor",
+            "equipment_entity": "Heat-producing equipment",
+            "near_equipment": "The air sensor is near heat-producing equipment",
+            "reference_space": "Reference room"
+          },
+          "data_description": {
+            "spot_preset": "Air moves less behind furniture and in corners, so those surfaces run colder than open wall. Design guides assume about a quarter of the normal heat transfer behind furniture and about half at corners. If you can, measure the coldest spot with a probe.",
+            "probe": "Recommended spots: the coldest outside-wall spot in a room; mid-height on a below-ground wall or on the slab; the rim joist or sill in a crawl space; the underside of the roof sheathing on the least sunny slope near the ridge in an attic; the slab or coldest wall in a garage.",
+            "duct_probe": "Optional. For the duct condensation diagnostic.",
+            "wood_mc": "Optional. Shown against reference lines only; no verdict.",
+            "equipment_entity": "Optional. While it runs (or is unavailable), the air reading may be warmer and drier than the surfaces at risk.",
+            "near_equipment": "Tick if the air sensor sits near equipment that gives off heat.",
+            "reference_space": "Bathrooms only. Shows the dew-point rise against this room."
+          }
+        },
+        "material": {
+          "description": "The surface material class decides how fast mold can grow in the model.",
+          "data": {
+            "material_class": "Surface material class",
+            "soiled": "Dusty or soiled surfaces",
+            "decline_coefficient": "Decline coefficient"
+          },
+          "data_description": {
+            "material_class": "Crawl spaces and attics default to very sensitive (untreated framing; pine sapwood tested as very sensitive). Other spaces default to sensitive (paper-faced and wood-based boards; interior drywall itself was never tested). Medium resistant: use for clean, bare concrete; tile is placed here by inference, not by the standard's table.",
+            "soiled": "When on, medium resistant is treated as sensitive: dust and soiling form a nutrient layer.",
+            "decline_coefficient": "How fast the index falls in dry hours. The standard default applies when no test data exist."
+          }
+        },
+        "reconfigure": {
+          "title": "Reconfigure space",
+          "menu_options": {
+            "sensors": "Sensors",
+            "details": "Space details",
+            "surface": "Surface and probes",
+            "material": "Material and decline",
+            "band_scheme": "Band scheme",
+            "calibration": "Calibration",
+            "sensor_accuracy": "Sensor accuracy",
+            "freshness": "Freshness"
+          }
+        },
+        "band_scheme": {
+          "description": "The shifted scheme moves each band edge up by one index. Not in research for these spaces.",
+          "data": {
+            "band_scheme": "Band scheme"
+          }
+        },
+        "calibration": {
+          "description": "A calibrated temperature factor from your own measurement replaces the design preset.",
+          "data": {
+            "calibration_mode": "Calibration value type",
+            "calibration_value": "Calibration value",
+            "calibration_night_only": "Calibrate from night hours only",
+            "clear_calibration": "Clear the calibration"
+          },
+          "data_description": {
+            "calibration_mode": "A temperature factor f between 0 and 1, or a calibration factor from the core mold indicator integration (1 or more).",
+            "calibration_value": "Must be greater than 0 and at most 1 for f, or at least 1 for a calibration factor.",
+            "calibration_night_only": "Sunshine on walls distorts calibration, so by default only hours with the sun below the horizon are used.",
+            "clear_calibration": "Removes the stored calibrated factor and returns to automatic calibration."
+          }
+        },
+        "sensor_accuracy": {
+          "description": "Sensor tolerance, humidity offset and rating. The tolerance affects only the ranges shown next to some values.",
+          "data": {
+            "tolerance_rh_override": "Humidity tolerance",
+            "tolerance_t_override": "Temperature tolerance",
+            "rh_offset": "Humidity offset",
+            "salt_check_date": "Last salt check",
+            "air_sensor_rating_min": "Air sensor rating, lowest temperature",
+            "air_sensor_rating_max": "Air sensor rating, highest temperature"
+          },
+          "data_description": {
+            "tolerance_rh_override": "Leave empty to use the site default.",
+            "tolerance_t_override": "Leave empty to use the site default.",
+            "rh_offset": "Correction added to every humidity reading of this space after a salt check.",
+            "salt_check_date": "Reference humidity over saturated salts: sodium chloride 75.47 % at 20 °C and 75.29 % at 25 °C; magnesium chloride 33.07 % at 20 °C and 32.78 % at 25 °C; potassium chloride 85.11 % at 20 °C only (its 25 °C value is unconfirmed). Field salt checks need careful equilibration.",
+            "air_sensor_rating_min": "Optional. Readings outside the sensor's rated range raise a flag.",
+            "air_sensor_rating_max": "Optional. Readings outside the sensor's rated range raise a flag."
+          }
+        },
+        "freshness": {
+          "description": "Per-space freshness limits. Leave empty to use the site defaults.",
+          "data": {
+            "stale_sensor_override": "Stale limit, indoor sensors and probes (hours)",
+            "stale_outdoor_override": "Stale limit, outdoor and weather (hours)",
+            "frozen_limit_override": "Frozen limit (hours)",
+            "probe_frozen_movement_override": "Probe-frozen movement"
+          }
+        }
+      },
+      "error": {
+        "name_length": "The name is empty or too long.",
+        "name_in_use": "Another space in this site already has this name.",
+        "invalid_temperature_source": "This entity does not report a usable temperature (unit must be °C, °F or K).",
+        "invalid_humidity_source": "This entity does not report humidity in %.",
+        "invalid_percentage_source": "This entity does not report a value in %.",
+        "calibration_out_of_range": "Enter f greater than 0 and at most 1, or a calibration factor of at least 1.",
+        "rating_out_of_range": "The rating is outside the plausible air range, or the lowest is not below the highest."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved. The site was reloaded."
+      }
+    }
+  },
+  "selector": {
+    "space_type": {
+      "options": {
+        "room": "Room: bedroom, living room, office, hallway",
+        "bathroom": "Bathroom: room with a shower or bath",
+        "below_grade": "Basement or any room with walls partly below ground level",
+        "crawl_space": "Crawl space: the low space under a raised floor, including enclosed or skirted under-floor spaces",
+        "attic": "Attic: roof space above the top ceiling",
+        "garage": "Garage or similar unconditioned room"
+      }
+    },
+    "exterior_surface": {
+      "options": {
+        "yes": "Yes",
+        "no": "No",
+        "not_sure": "Not sure"
+      }
+    },
+    "ground_contact": {
+      "options": {
+        "none": "No ground contact",
+        "below_grade": "Partly below ground level",
+        "slab": "Floor slab on the ground",
+        "not_sure": "Not sure"
+      }
+    },
+    "wall_covering": {
+      "options": {
+        "bare": "Bare",
+        "covered": "Insulated, paneled or plastic-covered",
+        "not_sure": "Not sure"
+      }
+    },
+    "crawl_type": {
+      "options": {
+        "sealed": "Sealed",
+        "vented": "Vented",
+        "hybrid": "Hybrid",
+        "unknown": "Not sure"
+      }
+    },
+    "attic_type": {
+      "options": {
+        "vented": "Vented",
+        "unvented": "Unvented",
+        "unknown": "Not sure"
+      }
+    },
+    "spot_preset": {
+      "options": {
+        "open_exterior_wall": "Open exterior wall: design minimum, not a typical wall. A Belgian analysis behind it gave 0.82 or higher; 0.70 was a compromise minimum. Well-insulated walls are warmer. Older walls can be colder: in one 1930s concrete building, models gave 0.68 at the usual mold-assessment setting, and the measurements matched models giving 0.50 to 0.60. Both values come from European masonry homes.",
+        "hidden_spot": "Hidden spot (behind furniture, in a closet, in a corner): lowest wall value found in the research, from one concrete building with built-in furniture. Furniture and corners slow the air at the wall, so the wall runs colder. Low confidence."
+      }
+    },
+    "material_class": {
+      "options": {
+        "very_sensitive": "Very sensitive: untreated wood",
+        "sensitive": "Sensitive: planed wood, paper-coated products, wood-based boards",
+        "medium_resistant": "Medium resistant: cement- or plastic-based materials, mineral fibers",
+        "resistant": "Resistant: glass and metal products, materials with efficient protective compound treatments"
+      }
+    },
+    "decline_coefficient": {
+      "options": {
+        "ashrae_default": "0.1: standard default when no test data exist",
+        "relatively_low": "0.25: relatively low decline",
+        "spruce": "0.3: taken from spruce",
+        "significant": "0.5: significant decline",
+        "pine_original": "1.0: pine in the original model, short periods"
+      }
+    },
+    "band_scheme": {
+      "options": {
+        "interior": "Interior scheme (default)",
+        "shifted": "Shifted by one index (not in research for these spaces)"
+      }
+    },
+    "calibration_mode": {
+      "options": {
+        "none": "No user calibration",
+        "f": "Temperature factor f",
+        "cf": "Core mold indicator calibration factor"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "celsius": "°C",
+        "fahrenheit": "°F",
+        "kelvin": "K"
+      }
+    },
+    "reading_source": {
+      "options": {
+        "contact": "Contact thermometer",
+        "infrared": "Infrared thermometer"
+      }
+    },
+    "agency_reference": {
+      "options": {
+        "none": "None",
+        "us_epa": "US EPA (United States federal guidance): indoor air RH below 60 %, ideally 30-50 %",
+        "us_cdc": "US CDC (United States federal guidance): indoor air RH 50 % or lower",
+        "nyc": "New York City (municipal guidance): indoor air RH below 65 %",
+        "ashrae_pd": "ASHRAE position document (US-based professional body): indoor dew point 15 °C / 60 °F"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mold_risk": {
+        "name": "Mold risk",
+        "state": {
+          "low": "Low",
+          "watch": "Watch",
+          "elevated": "Elevated",
+          "high": "High",
+          "uncertain": "Uncertain"
+        },
+        "state_attributes": {
+          "qualifier": {
+            "name": "Qualifier",
+            "state": {
+              "at_least": "At least",
+              "bounded": "Bounded"
+            }
+          },
+          "band_source": {
+            "name": "Band source",
+            "state": {
+              "measured": "Measured surface",
+              "calibrated": "Calibrated estimate",
+              "design": "Design estimate",
+              "room_air": "Room air",
+              "bracket": "Range of room air and cautious estimate"
+            }
+          },
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "measured_surface": "Based on a surface probe that is reporting normally, so the index uses the measured surface temperature.",
+              "calibrated_estimate": "Based on a surface temperature estimated from room air, outdoor temperature and a temperature factor calibrated for this space.",
+              "design_estimate": "Based on a surface temperature estimated from room air, outdoor temperature and the preset chosen for the coldest spot. A probe or a calibration would improve it.",
+              "interior_room_air": "Nothing in this room faces outdoors or an unheated space, so room air stands in for the surface temperature.",
+              "outdoor_not_colder_room_air": "It is not colder outdoors than in here right now, so room air stands in for the surface temperature this hour.",
+              "bracket_agree": "Room air and the coldest surface this space could have give the same band, so that band is reported.",
+              "bracket_bounded": "Room air and the coldest surface this space could have both give the lowest band, so the result is low within that range.",
+              "bracket_at_least": "Room air alone already shows this level, and every space has surfaces close to room air temperature, such as interior walls and furniture. Colder surfaces may differ in either direction, so the band is given as 'at least'.",
+              "bracket_uncertain": "Room air and the coldest surface this space could have give different bands, or the coldest surface cannot be worked out this hour. Without a surface probe the result is uncertain.",
+              "attic_needs_probe": "Roof sheathing can cool below outdoor air on clear nights, so an attic cannot show low without a working probe on the sheathing.",
+              "ground_needs_probe": "Surfaces that touch the ground cannot be bounded here, so this space cannot show low without a working surface probe.",
+              "not_valid": "Air temperature or humidity for this space is not usable right now, so no result is given."
+            }
+          },
+          "reason_codes": {
+            "name": "Reason codes",
+            "state": {
+              "surface_estimated": "Surface temperature is estimated, not measured. A probe on the coldest spot would replace this estimate. Windows and window frames are not covered, so condensation on them is not counted.",
+              "air_only": "Nothing in this room faces outdoors or an unheated space, so room air stands in for the surface. Corners and spots behind furniture can be colder and damper. Windows and window frames are not covered.",
+              "outdoor_not_colder": "It is not colder outdoors than in here right now, so the cold-wall estimate does not apply and room air is used. Surfaces cooled by air conditioning or by the ground are not covered; check them with a probe.",
+              "no_outdoor_source": "No working outdoor temperature. Surfaces that face outdoors cannot be estimated, so this space may show 'uncertain'. Add any outdoor temperature sensor or weather entity.",
+              "ground_coupled_no_probe": "Walls or floors here touch the ground and have no surface probe, so their temperature can only be bounded. In many climates the bound cannot rule out risk. A probe on the coldest ground-touching surface would settle it.",
+              "ground_ref_missing": "Ground temperature reference not set or not yet learned (needs a full year of outdoor data). This space cannot show 'low' until it is. You can enter your area's long-term annual average air temperature.",
+              "near_grade_colder": "The last 30 days outdoors averaged colder than the ground reference. Walls and floors near ground level may be colder than the cautious estimate assumes, so it may understate risk there.",
+              "hidden_interface": "Surfaces hidden behind insulation, plastic sheeting or wall finishes can be much wetter than the air here. These sensors cannot see them.",
+              "hidden_interface_cooled_wall": "In cooled homes, moisture can collect behind vinyl wallcovering, foil or plastic sheeting on the inside of outside walls. These sensors cannot see it.",
+              "vent_adding_moisture": "Outdoor air is now more humid than surfaces here can take: its dew point is above the temperature here. Outside air coming in is adding moisture.",
+              "night_sky": "On clear nights roof sheathing can cool below the outdoor air temperature. The cautious estimate uses outdoor air and may not be cold enough. Only a probe on the sheathing can show 'low'.",
+              "rim_estimate": "Edge framing (rim and sill) and joist temperatures are rough estimates; no measured values exist to check them. Wood can differ from crawl air by several degrees.",
+              "equipment_heat": "A sensor here is near equipment that gives off heat. It may read warmer and drier than the surfaces at risk, so room air is not a reliable floor. Move it away from the equipment if you can.",
+              "input_stale": "A sensor for this space has stopped reporting, so it is ignored until it reports again. The Data problem sensor names it. If it reports only every few hours when steady, raise the stale limit in the options.",
+              "input_frozen": "A sensor for this space has not changed for a long time while conditions around it did, so it may be stuck. It is ignored until it changes. The Data problem sensor names it.",
+              "input_invalid": "A sensor for this space is unavailable, not a number, implausible or in an unsupported unit, so it is ignored. The Data problem sensor names it.",
+              "sensor_range": "A reading here is outside the range where the sensor is most accurate (humidity above 80 %, or a temperature outside the rating you entered). It may drift. A salt check can show this, but field salt checks need careful equilibration.",
+              "history_short": "Less than 30 days of history. The index started from zero, which assumes surfaces were clean and dry at that time.",
+              "data_gaps": "Less than 90 % of the last 30 days has usable data. Missing hours are paused, not counted as dry or damp. See the Data coverage sensor.",
+              "history_broken": "There was a gap of more than 72 hours in the data. The index was paused and does not know what happened then.",
+              "below_freezing": "The surface is at or below freezing. The model assumes no mold growth below freezing. Frost can form when the surface is below the frost point.",
+              "out_of_range_air": "Air here is outside the range the humidity formulas cover, so humidity values are not shown this hour. It counts as a decline hour only if every surface considered is at or below freezing; otherwise it is held.",
+              "out_of_range_hot": "A surface here is above the temperature range where mold growth is modeled. That hour is held: no growth and no decline.",
+              "material_assumed": "The surface material class is a default (shown in the Mold index details). Real materials vary, and their class is hard to know without testing.",
+              "liquid_water": "Humidity sensors cannot see splashes, leaks or wet floors. Wet materials that are dried within 24 to 48 hours usually do not grow mold.",
+              "no_space_data": "No field measurements for this kind of space were found. Results here rest on general models only.",
+              "params_changed": "Settings changed. The index was kept, not recalculated. 'Recompute from history' re-applies model settings to stored data; sensor, offset and freshness changes apply only to new hours.",
+              "near_boundary": "The index is within half an index step of a band edge. The model's authors estimate about ±0.5 index in their lab comparisons; field accuracy is unknown. The band could be one higher or lower.",
+              "history_approximate": "Some hours in the last 30 days were filled in from hourly statistics at first setup. Averaging humidity that way adds an error of unknown size, so those hours are approximate.",
+              "warmup_skipped": "Long-term statistics could not be used for warm-up (none recorded, or in an unusable unit). The index starts from zero.",
+              "outdoor_weather_service": "Outdoor temperature comes from a weather service and may differ from your site. A shaded outdoor sensor on site is better if you have one."
+            }
+          }
+        }
+      },
+      "mold_index": {
+        "name": "Mold index",
+        "state_attributes": {
+          "series": {
+            "name": "Series",
+            "state": {
+              "estimate": "Best estimate",
+              "room_air": "Room air"
+            }
+          },
+          "model_uncertainty": {
+            "name": "Model uncertainty",
+            "state": {
+              "authors_lab_estimate": "The model's authors estimate about ±0.5 index in their lab comparisons; field accuracy is unknown."
+            }
+          },
+          "material_class": {
+            "name": "Material class",
+            "state": {
+              "very_sensitive": "Very sensitive: untreated wood",
+              "sensitive": "Sensitive: planed wood, paper-coated products, wood-based boards",
+              "medium_resistant": "Medium resistant: cement- or plastic-based materials, mineral fibers",
+              "resistant": "Resistant: glass and metal products, materials with efficient protective compound treatments"
+            }
+          },
+          "decline_coefficient": {
+            "name": "Decline coefficient"
+          },
+          "hours_by_method": {
+            "name": "Hours by method"
+          },
+          "approximate_hours": {
+            "name": "Approximate hours"
+          },
+          "history_start": {
+            "name": "History start"
+          }
+        }
+      },
+      "index_room_air": {
+        "name": "Mold index, room-air bound"
+      },
+      "index_cautious": {
+        "name": "Mold index, cautious",
+        "state_attributes": {
+          "cold_bound_source": {
+            "name": "Cold bound source",
+            "state": {
+              "outdoor": "Outdoor temperature",
+              "outdoor_inertia": "Outdoor temperature with thermal inertia",
+              "ground_reference": "Ground reference",
+              "joist_offset": "Joist offset",
+              "room_above": "Room above",
+              "room_air": "Room air"
+            }
+          },
+          "partial": {
+            "name": "Partial"
+          },
+          "collapsed": {
+            "name": "Collapsed"
+          }
+        }
+      },
+      "critical_surface_temperature": {
+        "name": "Critical surface temperature",
+        "state_attributes": {
+          "low": {
+            "name": "Low"
+          },
+          "high": {
+            "name": "High"
+          },
+          "unit": {
+            "name": "Unit"
+          },
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "no_growth_temperature": "No surface above freezing can reach the growth threshold at the current moisture level. The air dew point has its own sensor.",
+              "out_of_range": "Air here is outside the range the humidity formulas cover, so this value cannot be calculated this hour.",
+              "input_invalid": "Air humidity is zero or not usable, so this value cannot be calculated."
+            }
+          }
+        }
+      },
+      "surface_humidity": {
+        "name": "Surface relative humidity",
+        "state_attributes": {
+          "low": {
+            "name": "Low"
+          },
+          "high": {
+            "name": "High"
+          },
+          "method": {
+            "name": "Method",
+            "state": {
+              "measured": "Measured by a surface probe.",
+              "calibrated": "Estimated with a temperature factor calibrated for this space.",
+              "design": "Estimated with the preset chosen for the coldest spot.",
+              "room_air": "Room air temperature stands in for the surface.",
+              "bounded": "This is the coldest surface the range allows, not an estimate. A negative dew-point margin here means condensation is possible, not confirmed."
+            }
+          },
+          "partial": {
+            "name": "Partial"
+          }
+        }
+      },
+      "surface_temperature": {
+        "name": "Surface temperature used",
+        "state_attributes": {
+          "method": {
+            "name": "Method",
+            "state": {
+              "measured": "Measured by a surface probe.",
+              "calibrated": "Estimated with a temperature factor calibrated for this space.",
+              "design": "Estimated with the preset chosen for the coldest spot.",
+              "room_air": "Room air temperature stands in for the surface.",
+              "bounded": "This is the coldest surface the range allows, not an estimate. A negative dew-point margin here means condensation is possible, not confirmed."
+            }
+          },
+          "partial": {
+            "name": "Partial"
+          }
+        }
+      },
+      "dew_point": {
+        "name": "Air dew point",
+        "state_attributes": {
+          "low": {
+            "name": "Low"
+          },
+          "high": {
+            "name": "High"
+          },
+          "unit": {
+            "name": "Unit"
+          }
+        }
+      },
+      "dew_point_margin": {
+        "name": "Dew-point margin",
+        "state_attributes": {
+          "method": {
+            "name": "Method",
+            "state": {
+              "measured": "Measured by a surface probe.",
+              "calibrated": "Estimated with a temperature factor calibrated for this space.",
+              "design": "Estimated with the preset chosen for the coldest spot.",
+              "room_air": "Room air temperature stands in for the surface.",
+              "bounded": "This is the coldest surface the range allows, not an estimate. A negative dew-point margin here means condensation is possible, not confirmed."
+            }
+          },
+          "partial": {
+            "name": "Partial"
+          }
+        }
+      },
+      "confidence": {
+        "name": "Confidence",
+        "state": {
+          "high": "High",
+          "medium": "Medium",
+          "low": "Low",
+          "none": "None"
+        }
+      },
+      "advice": {
+        "name": "Advice",
+        "state": {
+          "fix_air_sensor": "An air sensor for this space has stopped reporting, looks stuck, or reports an unusable unit. Results are paused, not set to zero. Check the sensor's battery, connection and unit.",
+          "fix_outdoor_source": "The outdoor temperature source has stopped reporting, looks stuck or reports an unusable value. Estimates for surfaces facing outdoors are paused or limited.",
+          "fix_probe": "The surface probe has stopped reporting, looks stuck or reports an unusable value. The result has fallen back to an estimate or a range.",
+          "add_outdoor_source": "This space has a surface facing outdoors or an unheated space, but no outdoor temperature is set. Add any outdoor temperature sensor or a weather integration to the site.",
+          "add_ground_reference": "This space touches the ground and no ground reference is set. Enter your area's average yearly outdoor temperature (your national weather service publishes climate normals), or wait for a year of outdoor data.",
+          "condensation_now": "The surface temperature used here is at or below the air's dew point (or frost point, below freezing). Water or frost can form on that surface now. Look for damp spots and the moisture source.",
+          "condensation_possible": "The coldest surface this space could have is at or below the air's dew point (or frost point, below freezing). Water may be forming there. A surface probe would confirm it.",
+          "inspect_high": "The mold index for this space is in its top band. In the model, this range corresponds to growth visible to the eye in lab tests. Check the coldest surfaces for stains, and look for moisture sources.",
+          "inspect_elevated": "The mold index is elevated. In the model, this range means growth that may be approaching visible. Check cold surfaces, corners and hidden spots, and look for moisture sources.",
+          "watch_trend": "Surface conditions have allowed early, invisible growth in the model. Keep surfaces dry and watch the trend.",
+          "outdoor_air_adding_moisture": "Outdoor air is currently more humid than this space's coldest surface can hold. Air coming in from outside can add moisture here right now.",
+          "outdoor_air_drier": "Outdoor air currently holds less moisture (lower dew point) than the air here. Exchanging air would tend to lower moisture here, though it can also cool surfaces.",
+          "outdoor_air_not_drier": "Outdoor air currently holds as much or more moisture than the air here. Exchanging air would not tend to lower moisture right now.",
+          "measure_cold_wall": "The result depends on how cold the coldest wall spot is. A temperature probe there, for example behind furniture or in an outside corner, would settle it.",
+          "measure_ground_surface": "The result depends on how cold the below-ground wall or floor slab is. A temperature probe on it would settle it.",
+          "measure_rim": "The result depends on how cold the rim (band) joist or sill is. A temperature probe there would settle it.",
+          "measure_roof_sheathing": "The result depends on how cold the roof sheathing gets, especially on clear nights. A temperature probe on its underside, on the least sunny slope near the ridge, would settle it.",
+          "measure_garage_surface": "The result depends on how cold the garage slab or walls get. A temperature probe there would settle it.",
+          "low_keep_monitoring": "Conditions at the surfaces this integration can estimate have not allowed meaningful growth in the model."
+        },
+        "state_attributes": {
+          "advice_2": {
+            "name": "Second advice",
+            "state": {
+              "fix_air_sensor": "An air sensor for this space has stopped reporting, looks stuck, or reports an unusable unit. Results are paused, not set to zero. Check the sensor's battery, connection and unit.",
+              "fix_outdoor_source": "The outdoor temperature source has stopped reporting, looks stuck or reports an unusable value. Estimates for surfaces facing outdoors are paused or limited.",
+              "fix_probe": "The surface probe has stopped reporting, looks stuck or reports an unusable value. The result has fallen back to an estimate or a range.",
+              "add_outdoor_source": "This space has a surface facing outdoors or an unheated space, but no outdoor temperature is set. Add any outdoor temperature sensor or a weather integration to the site.",
+              "add_ground_reference": "This space touches the ground and no ground reference is set. Enter your area's average yearly outdoor temperature (your national weather service publishes climate normals), or wait for a year of outdoor data.",
+              "condensation_now": "The surface temperature used here is at or below the air's dew point (or frost point, below freezing). Water or frost can form on that surface now. Look for damp spots and the moisture source.",
+              "condensation_possible": "The coldest surface this space could have is at or below the air's dew point (or frost point, below freezing). Water may be forming there. A surface probe would confirm it.",
+              "inspect_high": "The mold index for this space is in its top band. In the model, this range corresponds to growth visible to the eye in lab tests. Check the coldest surfaces for stains, and look for moisture sources.",
+              "inspect_elevated": "The mold index is elevated. In the model, this range means growth that may be approaching visible. Check cold surfaces, corners and hidden spots, and look for moisture sources.",
+              "watch_trend": "Surface conditions have allowed early, invisible growth in the model. Keep surfaces dry and watch the trend.",
+              "outdoor_air_adding_moisture": "Outdoor air is currently more humid than this space's coldest surface can hold. Air coming in from outside can add moisture here right now.",
+              "outdoor_air_drier": "Outdoor air currently holds less moisture (lower dew point) than the air here. Exchanging air would tend to lower moisture here, though it can also cool surfaces.",
+              "outdoor_air_not_drier": "Outdoor air currently holds as much or more moisture than the air here. Exchanging air would not tend to lower moisture right now.",
+              "measure_cold_wall": "The result depends on how cold the coldest wall spot is. A temperature probe there, for example behind furniture or in an outside corner, would settle it.",
+              "measure_ground_surface": "The result depends on how cold the below-ground wall or floor slab is. A temperature probe on it would settle it.",
+              "measure_rim": "The result depends on how cold the rim (band) joist or sill is. A temperature probe there would settle it.",
+              "measure_roof_sheathing": "The result depends on how cold the roof sheathing gets, especially on clear nights. A temperature probe on its underside, on the least sunny slope near the ridge, would settle it.",
+              "measure_garage_surface": "The result depends on how cold the garage slab or walls get. A temperature probe there would settle it.",
+              "low_keep_monitoring": "Conditions at the surfaces this integration can estimate have not allowed meaningful growth in the model."
+            }
+          },
+          "advice_3": {
+            "name": "Third advice",
+            "state": {
+              "fix_air_sensor": "An air sensor for this space has stopped reporting, looks stuck, or reports an unusable unit. Results are paused, not set to zero. Check the sensor's battery, connection and unit.",
+              "fix_outdoor_source": "The outdoor temperature source has stopped reporting, looks stuck or reports an unusable value. Estimates for surfaces facing outdoors are paused or limited.",
+              "fix_probe": "The surface probe has stopped reporting, looks stuck or reports an unusable value. The result has fallen back to an estimate or a range.",
+              "add_outdoor_source": "This space has a surface facing outdoors or an unheated space, but no outdoor temperature is set. Add any outdoor temperature sensor or a weather integration to the site.",
+              "add_ground_reference": "This space touches the ground and no ground reference is set. Enter your area's average yearly outdoor temperature (your national weather service publishes climate normals), or wait for a year of outdoor data.",
+              "condensation_now": "The surface temperature used here is at or below the air's dew point (or frost point, below freezing). Water or frost can form on that surface now. Look for damp spots and the moisture source.",
+              "condensation_possible": "The coldest surface this space could have is at or below the air's dew point (or frost point, below freezing). Water may be forming there. A surface probe would confirm it.",
+              "inspect_high": "The mold index for this space is in its top band. In the model, this range corresponds to growth visible to the eye in lab tests. Check the coldest surfaces for stains, and look for moisture sources.",
+              "inspect_elevated": "The mold index is elevated. In the model, this range means growth that may be approaching visible. Check cold surfaces, corners and hidden spots, and look for moisture sources.",
+              "watch_trend": "Surface conditions have allowed early, invisible growth in the model. Keep surfaces dry and watch the trend.",
+              "outdoor_air_adding_moisture": "Outdoor air is currently more humid than this space's coldest surface can hold. Air coming in from outside can add moisture here right now.",
+              "outdoor_air_drier": "Outdoor air currently holds less moisture (lower dew point) than the air here. Exchanging air would tend to lower moisture here, though it can also cool surfaces.",
+              "outdoor_air_not_drier": "Outdoor air currently holds as much or more moisture than the air here. Exchanging air would not tend to lower moisture right now.",
+              "measure_cold_wall": "The result depends on how cold the coldest wall spot is. A temperature probe there, for example behind furniture or in an outside corner, would settle it.",
+              "measure_ground_surface": "The result depends on how cold the below-ground wall or floor slab is. A temperature probe on it would settle it.",
+              "measure_rim": "The result depends on how cold the rim (band) joist or sill is. A temperature probe there would settle it.",
+              "measure_roof_sheathing": "The result depends on how cold the roof sheathing gets, especially on clear nights. A temperature probe on its underside, on the least sunny slope near the ridge, would settle it.",
+              "measure_garage_surface": "The result depends on how cold the garage slab or walls get. A temperature probe there would settle it.",
+              "low_keep_monitoring": "Conditions at the surfaces this integration can estimate have not allowed meaningful growth in the model."
+            }
+          },
+          "footer": {
+            "name": "Footer",
+            "state": {
+              "footer_disclaimer": "This is a moisture-risk estimate from sensors, not a mold test. It cannot see inside walls. A professional inspection is the reliable check."
+            }
+          },
+          "evidence_grade": {
+            "name": "Evidence grade",
+            "state": {
+              "field": "Field studies",
+              "lab": "Laboratory studies",
+              "modeled": "Modeled",
+              "guidance": "Guidance",
+              "vendor": "Vendor claim"
+            }
+          }
+        }
+      },
+      "surface_method": {
+        "name": "Surface method",
+        "state": {
+          "measured": "Measured",
+          "calibrated": "Calibrated estimate",
+          "design": "Design estimate",
+          "room_air": "Room air",
+          "bounded": "Bounded"
+        }
+      },
+      "hours_above_critical_cautious": {
+        "name": "Hours above critical, cautious, 30 days"
+      },
+      "hours_above_critical_estimate": {
+        "name": "Hours above critical, estimate, 30 days"
+      },
+      "mean_surface_humidity_30d": {
+        "name": "30-day mean surface humidity (superseded design criterion)",
+        "state_attributes": {
+          "applies": {
+            "name": "Applies"
+          },
+          "mean_surface_temperature": {
+            "name": "Mean surface temperature"
+          },
+          "unit": {
+            "name": "Unit"
+          }
+        }
+      },
+      "data_coverage": {
+        "name": "Data coverage, 30 days"
+      },
+      "oldest_input_reported": {
+        "name": "Oldest input last reported"
+      },
+      "wood_emc": {
+        "name": "Wood moisture estimate (from air)"
+      },
+      "wood_mc_measured": {
+        "name": "Wood moisture (measured)"
+      },
+      "dew_point_rise": {
+        "name": "Dew-point rise vs reference room"
+      },
+      "calibrated_factor": {
+        "name": "Calibrated temperature factor",
+        "state_attributes": {
+          "ha_calibration_factor": {
+            "name": "HA calibration factor"
+          },
+          "qualifying_hours": {
+            "name": "Qualifying hours"
+          },
+          "qualifying_days": {
+            "name": "Qualifying days"
+          },
+          "last_calibrated": {
+            "name": "Last calibrated"
+          },
+          "route": {
+            "name": "Route",
+            "state": {
+              "probe": "Probe",
+              "spot": "Spot readings",
+              "user": "Entered"
+            }
+          },
+          "night_only": {
+            "name": "Night hours only"
+          }
+        }
+      },
+      "model_version": {
+        "name": "Model version",
+        "state_attributes": {
+          "parameter_hash": {
+            "name": "Parameter hash"
+          }
+        }
+      },
+      "ground_reference": {
+        "name": "Ground reference temperature",
+        "state_attributes": {
+          "source": {
+            "name": "Source",
+            "state": {
+              "entered": "Entered",
+              "learned": "Learned",
+              "none": "None"
+            }
+          },
+          "days_of_data": {
+            "name": "Days of data"
+          },
+          "valid_days_in_window": {
+            "name": "Valid days in window"
+          }
+        }
+      },
+      "thermal_regime": {
+        "name": "Thermal regime",
+        "state": {
+          "outdoor_colder": "Outdoor colder",
+          "similar": "Similar",
+          "outdoor_warmer": "Outdoor warmer",
+          "unknown": "Unknown"
+        }
+      },
+      "outdoor_status": {
+        "name": "Outdoor data status",
+        "state": {
+          "ok": "OK",
+          "stale": "Stale",
+          "frozen": "Frozen",
+          "invalid": "Invalid",
+          "not_configured": "Not configured"
+        },
+        "state_attributes": {
+          "source_kind": {
+            "name": "Source kind",
+            "state": {
+              "sensor": "Sensor",
+              "weather": "Weather entity"
+            }
+          },
+          "unit": {
+            "name": "Unit"
+          },
+          "last_report_seen": {
+            "name": "Last report seen"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "condensation": {
+        "name": "Condensation",
+        "state_attributes": {
+          "kind": {
+            "name": "Kind",
+            "state": {
+              "dew": "Dew",
+              "frost": "Frost"
+            }
+          }
+        }
+      },
+      "risk_elevated": {
+        "name": "Mold risk elevated"
+      },
+      "risk_possible": {
+        "name": "Mold risk possible",
+        "state_attributes": {
+          "partial": {
+            "name": "Partial"
+          }
+        }
+      },
+      "data_problem": {
+        "name": "Data problem",
+        "state_attributes": {
+          "inputs": {
+            "name": "Inputs",
+            "state": {
+              "air_t": "Air temperature",
+              "air_rh": "Air humidity",
+              "probe": "Surface probe",
+              "outdoor_t": "Outdoor temperature",
+              "outdoor_rh": "Outdoor humidity"
+            }
+          },
+          "codes": {
+            "name": "Codes",
+            "state": {
+              "input_stale": "A sensor for this space has stopped reporting, so it is ignored until it reports again. The Data problem sensor names it. If it reports only every few hours when steady, raise the stale limit in the options.",
+              "input_frozen": "A sensor for this space has not changed for a long time while conditions around it did, so it may be stuck. It is ignored until it changes. The Data problem sensor names it.",
+              "input_invalid": "A sensor for this space is unavailable, not a number, implausible or in an unsupported unit, so it is ignored. The Data problem sensor names it."
+            }
+          }
+        }
+      },
+      "result_limited": {
+        "name": "Result limited",
+        "state_attributes": {
+          "flags": {
+            "name": "Flags",
+            "state": {
+              "surface_estimated": "Surface temperature is estimated, not measured. A probe on the coldest spot would replace this estimate. Windows and window frames are not covered, so condensation on them is not counted.",
+              "air_only": "Nothing in this room faces outdoors or an unheated space, so room air stands in for the surface. Corners and spots behind furniture can be colder and damper. Windows and window frames are not covered.",
+              "outdoor_not_colder": "It is not colder outdoors than in here right now, so the cold-wall estimate does not apply and room air is used. Surfaces cooled by air conditioning or by the ground are not covered; check them with a probe.",
+              "no_outdoor_source": "No working outdoor temperature. Surfaces that face outdoors cannot be estimated, so this space may show 'uncertain'. Add any outdoor temperature sensor or weather entity.",
+              "ground_coupled_no_probe": "Walls or floors here touch the ground and have no surface probe, so their temperature can only be bounded. In many climates the bound cannot rule out risk. A probe on the coldest ground-touching surface would settle it.",
+              "ground_ref_missing": "Ground temperature reference not set or not yet learned (needs a full year of outdoor data). This space cannot show 'low' until it is. You can enter your area's long-term annual average air temperature.",
+              "near_grade_colder": "The last 30 days outdoors averaged colder than the ground reference. Walls and floors near ground level may be colder than the cautious estimate assumes, so it may understate risk there.",
+              "hidden_interface": "Surfaces hidden behind insulation, plastic sheeting or wall finishes can be much wetter than the air here. These sensors cannot see them.",
+              "hidden_interface_cooled_wall": "In cooled homes, moisture can collect behind vinyl wallcovering, foil or plastic sheeting on the inside of outside walls. These sensors cannot see it.",
+              "vent_adding_moisture": "Outdoor air is now more humid than surfaces here can take: its dew point is above the temperature here. Outside air coming in is adding moisture.",
+              "night_sky": "On clear nights roof sheathing can cool below the outdoor air temperature. The cautious estimate uses outdoor air and may not be cold enough. Only a probe on the sheathing can show 'low'.",
+              "rim_estimate": "Edge framing (rim and sill) and joist temperatures are rough estimates; no measured values exist to check them. Wood can differ from crawl air by several degrees.",
+              "equipment_heat": "A sensor here is near equipment that gives off heat. It may read warmer and drier than the surfaces at risk, so room air is not a reliable floor. Move it away from the equipment if you can.",
+              "input_stale": "A sensor for this space has stopped reporting, so it is ignored until it reports again. The Data problem sensor names it. If it reports only every few hours when steady, raise the stale limit in the options.",
+              "input_frozen": "A sensor for this space has not changed for a long time while conditions around it did, so it may be stuck. It is ignored until it changes. The Data problem sensor names it.",
+              "input_invalid": "A sensor for this space is unavailable, not a number, implausible or in an unsupported unit, so it is ignored. The Data problem sensor names it.",
+              "sensor_range": "A reading here is outside the range where the sensor is most accurate (humidity above 80 %, or a temperature outside the rating you entered). It may drift. A salt check can show this, but field salt checks need careful equilibration.",
+              "history_short": "Less than 30 days of history. The index started from zero, which assumes surfaces were clean and dry at that time.",
+              "data_gaps": "Less than 90 % of the last 30 days has usable data. Missing hours are paused, not counted as dry or damp. See the Data coverage sensor.",
+              "history_broken": "There was a gap of more than 72 hours in the data. The index was paused and does not know what happened then.",
+              "below_freezing": "The surface is at or below freezing. The model assumes no mold growth below freezing. Frost can form when the surface is below the frost point.",
+              "out_of_range_air": "Air here is outside the range the humidity formulas cover, so humidity values are not shown this hour. It counts as a decline hour only if every surface considered is at or below freezing; otherwise it is held.",
+              "out_of_range_hot": "A surface here is above the temperature range where mold growth is modeled. That hour is held: no growth and no decline.",
+              "material_assumed": "The surface material class is a default (shown in the Mold index details). Real materials vary, and their class is hard to know without testing.",
+              "liquid_water": "Humidity sensors cannot see splashes, leaks or wet floors. Wet materials that are dried within 24 to 48 hours usually do not grow mold.",
+              "no_space_data": "No field measurements for this kind of space were found. Results here rest on general models only.",
+              "params_changed": "Settings changed. The index was kept, not recalculated. 'Recompute from history' re-applies model settings to stored data; sensor, offset and freshness changes apply only to new hours.",
+              "near_boundary": "The index is within half an index step of a band edge. The model's authors estimate about ±0.5 index in their lab comparisons; field accuracy is unknown. The band could be one higher or lower.",
+              "history_approximate": "Some hours in the last 30 days were filled in from hourly statistics at first setup. Averaging humidity that way adds an error of unknown size, so those hours are approximate.",
+              "warmup_skipped": "Long-term statistics could not be used for warm-up (none recorded, or in an unusable unit). The index starts from zero.",
+              "outdoor_weather_service": "Outdoor temperature comes from a weather service and may differ from your site. A shaded outdoor sensor on site is better if you have one."
+            }
+          },
+          "limiting_flags": {
+            "name": "Limiting flags",
+            "state": {
+              "surface_estimated": "Surface temperature is estimated, not measured. A probe on the coldest spot would replace this estimate. Windows and window frames are not covered, so condensation on them is not counted.",
+              "air_only": "Nothing in this room faces outdoors or an unheated space, so room air stands in for the surface. Corners and spots behind furniture can be colder and damper. Windows and window frames are not covered.",
+              "outdoor_not_colder": "It is not colder outdoors than in here right now, so the cold-wall estimate does not apply and room air is used. Surfaces cooled by air conditioning or by the ground are not covered; check them with a probe.",
+              "no_outdoor_source": "No working outdoor temperature. Surfaces that face outdoors cannot be estimated, so this space may show 'uncertain'. Add any outdoor temperature sensor or weather entity.",
+              "ground_coupled_no_probe": "Walls or floors here touch the ground and have no surface probe, so their temperature can only be bounded. In many climates the bound cannot rule out risk. A probe on the coldest ground-touching surface would settle it.",
+              "ground_ref_missing": "Ground temperature reference not set or not yet learned (needs a full year of outdoor data). This space cannot show 'low' until it is. You can enter your area's long-term annual average air temperature.",
+              "near_grade_colder": "The last 30 days outdoors averaged colder than the ground reference. Walls and floors near ground level may be colder than the cautious estimate assumes, so it may understate risk there.",
+              "hidden_interface": "Surfaces hidden behind insulation, plastic sheeting or wall finishes can be much wetter than the air here. These sensors cannot see them.",
+              "hidden_interface_cooled_wall": "In cooled homes, moisture can collect behind vinyl wallcovering, foil or plastic sheeting on the inside of outside walls. These sensors cannot see it.",
+              "vent_adding_moisture": "Outdoor air is now more humid than surfaces here can take: its dew point is above the temperature here. Outside air coming in is adding moisture.",
+              "night_sky": "On clear nights roof sheathing can cool below the outdoor air temperature. The cautious estimate uses outdoor air and may not be cold enough. Only a probe on the sheathing can show 'low'.",
+              "rim_estimate": "Edge framing (rim and sill) and joist temperatures are rough estimates; no measured values exist to check them. Wood can differ from crawl air by several degrees.",
+              "equipment_heat": "A sensor here is near equipment that gives off heat. It may read warmer and drier than the surfaces at risk, so room air is not a reliable floor. Move it away from the equipment if you can.",
+              "input_stale": "A sensor for this space has stopped reporting, so it is ignored until it reports again. The Data problem sensor names it. If it reports only every few hours when steady, raise the stale limit in the options.",
+              "input_frozen": "A sensor for this space has not changed for a long time while conditions around it did, so it may be stuck. It is ignored until it changes. The Data problem sensor names it.",
+              "input_invalid": "A sensor for this space is unavailable, not a number, implausible or in an unsupported unit, so it is ignored. The Data problem sensor names it.",
+              "sensor_range": "A reading here is outside the range where the sensor is most accurate (humidity above 80 %, or a temperature outside the rating you entered). It may drift. A salt check can show this, but field salt checks need careful equilibration.",
+              "history_short": "Less than 30 days of history. The index started from zero, which assumes surfaces were clean and dry at that time.",
+              "data_gaps": "Less than 90 % of the last 30 days has usable data. Missing hours are paused, not counted as dry or damp. See the Data coverage sensor.",
+              "history_broken": "There was a gap of more than 72 hours in the data. The index was paused and does not know what happened then.",
+              "below_freezing": "The surface is at or below freezing. The model assumes no mold growth below freezing. Frost can form when the surface is below the frost point.",
+              "out_of_range_air": "Air here is outside the range the humidity formulas cover, so humidity values are not shown this hour. It counts as a decline hour only if every surface considered is at or below freezing; otherwise it is held.",
+              "out_of_range_hot": "A surface here is above the temperature range where mold growth is modeled. That hour is held: no growth and no decline.",
+              "material_assumed": "The surface material class is a default (shown in the Mold index details). Real materials vary, and their class is hard to know without testing.",
+              "liquid_water": "Humidity sensors cannot see splashes, leaks or wet floors. Wet materials that are dried within 24 to 48 hours usually do not grow mold.",
+              "no_space_data": "No field measurements for this kind of space were found. Results here rest on general models only.",
+              "params_changed": "Settings changed. The index was kept, not recalculated. 'Recompute from history' re-applies model settings to stored data; sensor, offset and freshness changes apply only to new hours.",
+              "near_boundary": "The index is within half an index step of a band edge. The model's authors estimate about ±0.5 index in their lab comparisons; field accuracy is unknown. The band could be one higher or lower.",
+              "history_approximate": "Some hours in the last 30 days were filled in from hourly statistics at first setup. Averaging humidity that way adds an error of unknown size, so those hours are approximate.",
+              "warmup_skipped": "Long-term statistics could not be used for warm-up (none recorded, or in an unusable unit). The index starts from zero.",
+              "outdoor_weather_service": "Outdoor temperature comes from a weather service and may differ from your site. A shaded outdoor sensor on site is better if you have one."
+            }
+          },
+          "sensor_range_reason": {
+            "name": "Sensor range reason",
+            "state": {
+              "humidity_above_80": "Humidity above the most accurate range",
+              "temperature_outside_rating": "Temperature outside the rating you entered"
+            }
+          },
+          "equipment_source": {
+            "name": "Equipment source",
+            "state": {
+              "checkbox": "Near equipment (setting)",
+              "entity": "Linked equipment"
+            }
+          }
+        }
+      },
+      "condensation_possible": {
+        "name": "Condensation possible",
+        "state_attributes": {
+          "kind": {
+            "name": "Kind",
+            "state": {
+              "dew": "Dew",
+              "frost": "Frost"
+            }
+          },
+          "partial": {
+            "name": "Partial"
+          }
+        }
+      },
+      "ventilation_adding_moisture": {
+        "name": "Outdoor air adding moisture",
+        "state_attributes": {
+          "outdoor_dew_point": {
+            "name": "Outdoor dew point"
+          },
+          "unit": {
+            "name": "Unit"
+          }
+        }
+      },
+      "outdoor_air_drier": {
+        "name": "Outdoor air drier"
+      },
+      "duct_condensation": {
+        "name": "Duct condensation"
+      }
+    },
+    "button": {
+      "reset_index": {
+        "name": "Reset mold index"
+      }
+    }
+  },
+  "issues": {
+    "confirm_reset": {
+      "title": "Reset the mold index for {space}?",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Reset the mold index",
+            "description": "Reset the mold index for this space to zero? Accumulated risk is discarded."
+          }
+        }
+      }
+    },
+    "store_unreadable": {
+      "title": "Saved mold index history for {site} could not be read",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Start again from zero",
+            "description": "Saved mold index history could not be read. Start again from zero? Hours still in the recorder are replayed; earlier conditions are not counted."
+          }
+        }
+      }
+    },
+    "store_unreadable_newer": {
+      "title": "Saved mold index history for {site} is from a newer version",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Start again from zero",
+            "description": "Saved mold index history could not be read. Start again from zero? Hours still in the recorder are replayed; earlier conditions are not counted. Saved history from a newer version will be discarded."
+          }
+        }
+      }
+    },
+    "entity_missing": {
+      "title": "A linked entity for {space} is missing",
+      "fix_flow": {
+        "step": {
+          "pick": {
+            "title": "Pick a replacement",
+            "description": "Humidity must be in %; temperature must be °C, °F or K. Pick a working entity to use instead.",
+            "data": {
+              "entity": "Entity"
+            }
+          }
+        },
+        "error": {
+          "entity_required": "Pick an entity.",
+          "invalid_unit": "This entity reports an unusable unit."
+        }
+      }
+    },
+    "invalid_unit": {
+      "title": "A linked entity for {space} reports an unusable unit",
+      "fix_flow": {
+        "step": {
+          "pick": {
+            "title": "Pick a replacement",
+            "description": "Humidity must be in %; temperature must be °C, °F or K. Pick a working entity to use instead.",
+            "data": {
+              "entity": "Entity"
+            }
+          }
+        },
+        "error": {
+          "entity_required": "Pick an entity.",
+          "invalid_unit": "This entity reports an unusable unit."
+        }
+      }
+    },
+    "outdoor_missing": {
+      "title": "The outdoor temperature source for {site} is missing",
+      "fix_flow": {
+        "step": {
+          "pick": {
+            "title": "Pick a replacement",
+            "description": "Humidity must be in %; temperature must be °C, °F or K. Pick a working entity to use instead. You can also remove the outdoor source.",
+            "data": {
+              "entity": "Entity",
+              "remove_outdoor_source": "Remove outdoor source"
+            }
+          }
+        },
+        "error": {
+          "entity_required": "Pick an entity.",
+          "invalid_unit": "This entity reports an unusable unit."
+        }
+      }
+    },
+    "outdoor_invalid_unit": {
+      "title": "The outdoor temperature source for {site} reports an unusable unit",
+      "fix_flow": {
+        "step": {
+          "pick": {
+            "title": "Pick a replacement",
+            "description": "Humidity must be in %; temperature must be °C, °F or K. Pick a working entity to use instead. You can also remove the outdoor source.",
+            "data": {
+              "entity": "Entity",
+              "remove_outdoor_source": "Remove outdoor source"
+            }
+          }
+        },
+        "error": {
+          "entity_required": "Pick an entity.",
+          "invalid_unit": "This entity reports an unusable unit."
+        }
+      }
+    },
+    "calibration_implausible": {
+      "title": "Calibration for {space} was not used",
+      "description": "A temperature factor derived for this space fell outside the possible range, so it was not used. It clears with the next accepted calibration, an entered value, or Clear calibration in the space settings."
+    }
+  },
+  "services": {
+    "reset_index": {
+      "name": "Reset mold index",
+      "description": "Resets every index series of one space to zero. Accumulated risk is discarded.",
+      "fields": {
+        "device_id": {
+          "name": "Space",
+          "description": "The space device whose index this applies to."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Must be on to reset."
+        }
+      }
+    },
+    "recompute_from_history": {
+      "name": "Recompute from history",
+      "description": "Recompute starts from zero and replays at most the last 30 days of stored data. Index accumulated before that is discarded, so the result can understate risk.",
+      "fields": {
+        "device_id": {
+          "name": "Space",
+          "description": "The space device whose index this applies to."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Must be on to recompute."
+        }
+      }
+    },
+    "record_surface_reading": {
+      "name": "Record surface reading",
+      "description": "Records a surface temperature reading from a contact or infrared thermometer. One reading is a spot check; in rooms with a wall facing outdoors, readings on different days can calibrate the temperature factor.",
+      "fields": {
+        "device_id": {
+          "name": "Space",
+          "description": "The space device whose index this applies to."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "The surface temperature you measured."
+        },
+        "unit": {
+          "name": "Unit",
+          "description": "Unit of the reading. Default: your unit system."
+        },
+        "time": {
+          "name": "Time",
+          "description": "When you measured it. Default: now. Must be within the stored history."
+        },
+        "source": {
+          "name": "Source",
+          "description": "Contact thermometers are best. Infrared readings depend on the emissivity setting and read shiny metal wrongly, so they make poor calibration points."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "The selected device was not found."
+    },
+    "not_a_space": {
+      "message": "Select a space device of this integration, not the site device."
+    },
+    "store_unreadable": {
+      "message": "Saved history for this site could not be read. Resolve the repair first."
+    },
+    "reading_out_of_range": {
+      "message": "The reading is outside the plausible range for a surface probe."
+    },
+    "time_outside_history": {
+      "message": "The time is outside the stored history for this space."
+    },
+    "no_air_data": {
+      "message": "There is no valid air data for that hour, so the reading cannot be used."
+    }
+  }
+}

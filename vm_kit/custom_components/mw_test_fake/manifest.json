@@ -1,0 +1,10 @@
+{
+  "domain": "mw_test_fake",
+  "name": "Homedial Mold Risk VM kit fake sensors",
+  "codeowners": ["@AxiomDev135"],
+  "dependencies": [],
+  "documentation": "https://github.com/directivelabs/homedial-mold-risk/tree/main/vm_kit",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "0.1.0"
+}

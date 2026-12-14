@@ -1,0 +1,62 @@
+set_value:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          multiple: true
+    value:
+      required: true
+      selector:
+        number:
+          mode: box
+          step: any
+    unit:
+      selector:
+        select:
+          options: ["°C", "°F", "K", "%"]
+set_physical:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          multiple: true
+    celsius:
+      required: true
+      selector:
+        number:
+          mode: box
+          step: any
+set_unavailable:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          multiple: true
+set_interval:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          multiple: true
+    seconds:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 86400
+          mode: box
+set_rounded:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          multiple: true
+    rounded:
+      required: true
+      selector:
+        boolean:

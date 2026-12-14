@@ -1,0 +1,75 @@
+# Spec Test T6: lint, core tests with branch coverage >= 90 % on core/ (DP), guards
+# G-2 to G-8, and the tests/ha matrix on HA 2025.11.0 (minimum) and the latest release.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call: # release.yml re-runs this workflow
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements_test.txt
+      - run: ruff check .
+      - run: ruff format --check .
+
+  core:
+    name: core tests (evidence gate, vectors, properties)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements_test.txt
+      - name: Evidence gate (EG-1 to EG-3) runs first and blocks
+        run: pytest tests/core/test_const_pins.py tests/core/test_evidence_gate.py -q
+      - name: Core tests with branch coverage
+        env:
+          HYPOTHESIS_PROFILE: ci
+        run: >-
+          pytest tests -q
+          --cov=custom_components/dlabs_hygrisk/core --cov-branch --cov-fail-under=90
+
+  ha:
+    name: HA tests (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: HA 2025.11.0
+            python: "3.13"
+            install: pip install -r requirements_test_ha.txt
+          - name: HA latest
+            python: "3.14"
+            install: pip install --upgrade pytest-homeassistant-custom-component hypothesis mpmath
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: ${{ matrix.install }}
+      - run: python -c "import homeassistant.const as c; print('Home Assistant', c.__version__)"
+      - run: pytest tests/ha -q
+
+  guards:
+    name: guards G-2 to G-8
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - run: python scripts/check_guards.py

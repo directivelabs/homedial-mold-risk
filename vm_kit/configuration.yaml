@@ -1,0 +1,24 @@
+# Hygrisk VM test kit (spec Test T7). Append to a THROWAWAY VM's configuration.yaml.
+# Generic synthetic values only. Never use on a real Home Assistant.
+mw_test_fake:
+  sensors:
+    - {key: room_t, kind: temperature, unit: "°F", value: 68.0, interval: 600}
+    - {key: room_rh, kind: humidity, unit: "%", value: 60.0, interval: 600}
+    - {key: twin_t, kind: temperature, unit: "°C", value: 20.0, interval: 600}
+    - {key: twin_rh, kind: humidity, unit: "%", value: 60.0, interval: 600}
+    - {key: bath_t, kind: temperature, unit: "°C", value: 21.0, interval: 600}
+    - {key: bath_rh, kind: humidity, unit: "%", value: 70.0, interval: 600}
+    - {key: base_t, kind: temperature, unit: "°C", value: 16.0, interval: 600}
+    - {key: base_rh, kind: humidity, unit: "%", value: 72.0, interval: 600}
+    - {key: crawl_t, kind: temperature, unit: "°C", value: 14.0, interval: 600}
+    - {key: crawl_rh, kind: humidity, unit: "%", value: 80.0, interval: 600}
+    - {key: attic_t, kind: temperature, unit: "K", value: 283.15, interval: 600}
+    - {key: attic_rh, kind: humidity, unit: "%", value: 75.0, interval: 600}
+    - {key: garage_t, kind: temperature, unit: "°C", value: 12.0, interval: 600}
+    - {key: garage_rh, kind: humidity, unit: "%", value: 70.0, interval: 600}
+    - {key: slow_t, kind: temperature, unit: "°C", value: 20.0, interval: 600}
+    - {key: slow_rh, kind: humidity, unit: "%", value: 55.0, interval: 600}
+    - {key: outdoor_t, kind: temperature, unit: "°C", value: 5.0, interval: 600}
+    - {key: outdoor_rh, kind: humidity, unit: "%", value: 85.0, interval: 600}
+  weather:
+    - {key: weather, unit: "°C", temperature: 5.0, humidity: 85, interval: 600}

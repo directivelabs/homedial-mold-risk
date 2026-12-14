@@ -1,0 +1,19 @@
+Homedial Mold Risk
+Copyright 2026 Directive Labs, LLC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The license grants no rights to the "Directive Labs" name or any logo (Apache-2.0, section 6).
+
+This is a moisture-risk estimate from sensors, not a mold test. It cannot see inside
+walls. A professional inspection is the reliable check.
+
+The software is provided "AS IS", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND
+(Apache-2.0, section 7). It gives advice only and controls no device.
+
+Directive Labs Terms of Service apply: https://directivelabs.app/terms
+The Terms cannot add use restrictions that conflict with the open-source license.
+
+Model constants and their sources: see docs/sources.md (generated from
+custom_components/dlabs_hygrisk/core/const.py) and docs/EVIDENCE_LOG.md.
+The VTT mold index follows ANSI/ASHRAE Addendum e to Standard 160-2009 (2016). The
+standard itself is not included in this repository; it is cited by claim ID only.

@@ -1,0 +1,57 @@
+reset_index:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          filter:
+            integration: dlabs_hygrisk
+    confirm:
+      required: true
+      selector:
+        boolean:
+recompute_from_history:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          filter:
+            integration: dlabs_hygrisk
+    confirm:
+      required: true
+      selector:
+        boolean:
+record_surface_reading:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          filter:
+            integration: dlabs_hygrisk
+    temperature:
+      required: true
+      selector:
+        number:
+          mode: box
+          step: any
+    unit:
+      selector:
+        select:
+          translation_key: temperature_unit
+          options:
+            - celsius
+            - fahrenheit
+            - kelvin
+    time:
+      selector:
+        datetime:
+    source:
+      required: true
+      selector:
+        select:
+          translation_key: reading_source
+          options:
+            - contact
+            - infrared

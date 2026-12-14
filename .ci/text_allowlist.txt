@@ -1,0 +1,12 @@
+# Reviewed exceptions to guard G-5 (claim words). Format: <file>:<line> <reason>
+# Spec Test T5 / canonical §M. Re-review an entry whenever its line moves.
+docs/DECISION_RECORD.md:26 Judge's critique of a rejected proposal ("guarantees alarm fatigue"); not a product claim.
+docs/DECISION_RECORD.md:581 D-18 must-not-claim list: names detection as a forbidden claim.
+docs/DECISION_RECORD.md:582 D-18 must-not-claim list: names safe/unsafe levels as forbidden claims.
+docs/DECISION_RECORD.md:590 D-18 must-not-claim list: names guarantees as a forbidden claim.
+docs/EVIDENCE_LOG.md:189 R4a-41 research claim row quoting a field study ("stayed consistently safe"); evidence text, not a product claim.
+docs/EVIDENCE_LOG.md:203 R8b-04 research claim row on what sensors cannot detect; evidence text, not a product claim.
+docs/EVIDENCE_LOG.md:204 R8b-07 research claim row on what sensors cannot detect; evidence text, not a product claim.
+README.md:52 D-18 must-not-claim list (verbatim): names detection as a forbidden claim.
+README.md:53 D-18 must-not-claim list (verbatim): names safe/unsafe levels as forbidden claims.
+README.md:61 D-18 must-not-claim list (verbatim): names guarantees as a forbidden claim.

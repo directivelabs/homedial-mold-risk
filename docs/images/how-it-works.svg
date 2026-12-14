@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <!-- README illustration: how Directive Labs Hygrisk works. A diagram, not a screenshot. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5B6B7A"/>
+    </marker>
+    <style>
+      .box{fill:#FFFFFF;stroke:#C9D3DC;stroke-width:2}
+      .title{font-size:26px;font-weight:bold;fill:#1B2A38}
+      .head{font-size:17px;font-weight:bold;fill:#5B6B7A;letter-spacing:1px}
+      .t{font-size:18px;font-weight:bold;fill:#1B2A38}
+      .s{font-size:15px;fill:#4A5866}
+      .line{stroke:#5B6B7A;stroke-width:2.5;fill:none}
+    </style>
+  </defs>
+  <rect width="1280" height="560" fill="#F4F7FA"/>
+  <text x="40" y="52" class="title">How Hygrisk works, per space, every hour</text>
+
+  <!-- Column heads -->
+  <text x="40" y="104" class="head">YOUR SENSORS</text>
+  <text x="340" y="104" class="head">HOURLY MEANS</text>
+  <text x="620" y="104" class="head">THREE SERIES</text>
+  <text x="960" y="104" class="head">WHAT YOU SEE</text>
+
+  <!-- Sensors -->
+  <rect x="40" y="124" width="250" height="84" rx="12" class="box"/>
+  <text x="60" y="158" class="t">Air temperature</text>
+  <text x="60" y="184" class="s">and air humidity (required)</text>
+  <rect x="40" y="228" width="250" height="84" rx="12" class="box"/>
+  <text x="60" y="262" class="t">Surface probe</text>
+  <text x="60" y="288" class="s">optional, on the coldest spot</text>
+  <rect x="40" y="332" width="250" height="84" rx="12" class="box"/>
+  <text x="60" y="366" class="t">Outdoor temperature</text>
+  <text x="60" y="392" class="s">sensor or weather entity</text>
+
+  <!-- Hourly means -->
+  <rect x="340" y="196" width="230" height="148" rx="12" class="box"/>
+  <text x="360" y="232" class="t">Time-weighted</text>
+  <text x="360" y="258" class="s">temperature and vapor</text>
+  <text x="360" y="280" class="s">pressure; stale or stuck</text>
+  <text x="360" y="302" class="s">inputs pause the hour,</text>
+  <text x="360" y="324" class="s">never count as zero</text>
+  <path d="M290 166 L315 166 L315 250 L336 250" class="line" marker-end="url(#arrow)"/>
+  <path d="M290 270 L336 270" class="line" marker-end="url(#arrow)"/>
+  <path d="M290 374 L315 374 L315 290 L336 290" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Three series -->
+  <rect x="620" y="124" width="290" height="84" rx="12" class="box"/>
+  <rect x="620" y="124" width="10" height="84" rx="4" fill="#8A99A8"/>
+  <text x="646" y="158" class="t">L  Room air</text>
+  <text x="646" y="184" class="s">surfaces at room temperature</text>
+  <rect x="620" y="228" width="290" height="84" rx="12" class="box"/>
+  <rect x="620" y="228" width="10" height="84" rx="4" fill="#2BB3A3"/>
+  <text x="646" y="262" class="t">E  Best estimate</text>
+  <text x="646" y="288" class="s">probe, calibrated, design or air</text>
+  <rect x="620" y="332" width="290" height="84" rx="12" class="box"/>
+  <rect x="620" y="332" width="10" height="84" rx="4" fill="#1E5FA8"/>
+  <text x="646" y="366" class="t">C  Cautious range</text>
+  <text x="646" y="392" class="s">worst case over a surface range</text>
+  <path d="M570 250 L595 250 L595 166 L616 166" class="line" marker-end="url(#arrow)"/>
+  <path d="M570 270 L616 270" class="line" marker-end="url(#arrow)"/>
+  <path d="M570 290 L595 290 L595 374 L616 374" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Index note -->
+  <text x="620" y="452" class="s">Each series runs the VTT mold index on surface</text>
+  <text x="620" y="474" class="s">temperature and surface humidity (ASHRAE 160 Addendum e).</text>
+
+  <!-- Outputs -->
+  <rect x="960" y="124" width="280" height="140" rx="12" class="box"/>
+  <text x="980" y="158" class="t">Mold risk</text>
+  <text x="980" y="184" class="s">low, watch, elevated, high</text>
+  <text x="980" y="206" class="s">or uncertain, with a reason</text>
+  <text x="980" y="228" class="s">and a confidence level</text>
+  <rect x="960" y="284" width="280" height="132" rx="12" class="box"/>
+  <text x="980" y="318" class="t">Index, surface, flags</text>
+  <text x="980" y="344" class="s">mold index, dew-point margin,</text>
+  <text x="980" y="366" class="s">condensation, data problems</text>
+  <text x="980" y="388" class="s">and up to three advice items</text>
+  <path d="M910 166 L935 166" class="line"/>
+  <path d="M910 270 L935 270" class="line"/>
+  <path d="M910 374 L935 374" class="line"/>
+  <path d="M935 166 L935 374" class="line"/>
+  <path d="M935 194 L956 194" class="line" marker-end="url(#arrow)"/>
+  <path d="M935 350 L956 350" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Footer -->
+  <rect x="40" y="500" width="1200" height="40" rx="8" fill="#E6EDF3"/>
+  <text x="60" y="526" class="s">Advice only: it controls no device. A moisture-risk estimate from sensors, not a mold test. Illustration, not a screenshot.</text>
+</svg>

@@ -1,0 +1,898 @@
+{
+ "data": {
+  "site": {
+   "accumulators": {},
+   "daily": [
+    [
+     22278,
+     0,
+     null
+    ]
+   ],
+   "day_acc": [
+    22279,
+    0,
+    0.0
+   ],
+   "input_trackers": {},
+   "last_processed_hour": 534719,
+   "near_grade_history": [],
+   "near_grade_on": false,
+   "saved_at": 1924992000.0,
+   "schema_version": 1,
+   "tg_days": 0,
+   "tg_learned": null,
+   "to_ring": [
+    [
+     534690,
+     null
+    ],
+    [
+     534691,
+     null
+    ],
+    [
+     534692,
+     null
+    ],
+    [
+     534693,
+     null
+    ],
+    [
+     534694,
+     null
+    ],
+    [
+     534695,
+     null
+    ],
+    [
+     534696,
+     null
+    ],
+    [
+     534697,
+     null
+    ],
+    [
+     534698,
+     null
+    ],
+    [
+     534699,
+     null
+    ],
+    [
+     534700,
+     null
+    ],
+    [
+     534701,
+     null
+    ],
+    [
+     534702,
+     null
+    ],
+    [
+     534703,
+     null
+    ],
+    [
+     534704,
+     null
+    ],
+    [
+     534705,
+     null
+    ],
+    [
+     534706,
+     null
+    ],
+    [
+     534707,
+     null
+    ],
+    [
+     534708,
+     null
+    ],
+    [
+     534709,
+     null
+    ],
+    [
+     534710,
+     null
+    ],
+    [
+     534711,
+     null
+    ],
+    [
+     534712,
+     null
+    ],
+    [
+     534713,
+     null
+    ],
+    [
+     534714,
+     null
+    ],
+    [
+     534715,
+     null
+    ],
+    [
+     534716,
+     null
+    ],
+    [
+     534717,
+     null
+    ],
+    [
+     534718,
+     null
+    ],
+    [
+     534719,
+     null
+    ]
+   ],
+   "tref_ring": [
+    [
+     534696,
+     25.0
+    ],
+    [
+     534697,
+     25.0
+    ],
+    [
+     534698,
+     25.0
+    ],
+    [
+     534699,
+     25.0
+    ],
+    [
+     534700,
+     25.0
+    ],
+    [
+     534701,
+     25.0
+    ],
+    [
+     534702,
+     25.0
+    ],
+    [
+     534703,
+     25.0
+    ],
+    [
+     534704,
+     25.0
+    ],
+    [
+     534705,
+     25.0
+    ],
+    [
+     534706,
+     25.0
+    ],
+    [
+     534707,
+     25.0
+    ],
+    [
+     534708,
+     25.0
+    ],
+    [
+     534709,
+     25.0
+    ],
+    [
+     534710,
+     25.0
+    ],
+    [
+     534711,
+     25.0
+    ],
+    [
+     534712,
+     25.0
+    ],
+    [
+     534713,
+     25.0
+    ],
+    [
+     534714,
+     25.0
+    ],
+    [
+     534715,
+     25.0
+    ],
+    [
+     534716,
+     25.0
+    ],
+    [
+     534717,
+     25.0
+    ],
+    [
+     534718,
+     25.0
+    ],
+    [
+     534719,
+     25.0
+    ]
+   ],
+   "valid_days_in_window": 0
+  },
+  "spaces": {
+   "<SPACE>": {
+    "accumulator": {},
+    "calibrated_f_record": {},
+    "calibration_samples": [],
+    "extra_accumulators": {},
+    "first_hour": 534690,
+    "flag_state": {},
+    "gap_log": {
+     "coverage_pct": 100.0,
+     "longest_gap_h": 0
+    },
+    "input_trackers": {
+     "air_rh": {
+      "last_report_seen": 1924991400.0,
+      "last_value": 92.0,
+      "last_value_change": 1924991400.0
+     },
+     "air_t": {
+      "last_report_seen": 1924991400.0,
+      "last_value": 25.0,
+      "last_value_change": 1924991400.0
+     }
+    },
+    "last_processed_hour": 534719,
+    "last_stop_ts": null,
+    "model_version": "vtt-ashrae160e-1.0",
+    "outputs": {
+     "advice_facts": {
+      "air_problem": false,
+      "condensation_now": false,
+      "condensation_possible": false,
+      "ground_ref_missing": false,
+      "outdoor_drier": null,
+      "outdoor_missing": false,
+      "outdoor_problem": false,
+      "probe_problem": false,
+      "vent_adding_moisture": false,
+      "verdict": "low"
+     },
+     "cold_bound_source": null,
+     "collapsed": false,
+     "confidence": "low",
+     "equipment_driven": false,
+     "flags": [
+      "AIR_ONLY",
+      "HISTORY_SHORT",
+      "MATERIAL_ASSUMED",
+      "SENSOR_RANGE"
+     ],
+     "hour": 534719,
+     "index": 0.03372373048693069,
+     "index_cautious": null,
+     "index_room_air": 0.03372373048693069,
+     "index_series": "estimate",
+     "partial": false,
+     "risk_elevated": false,
+     "risk_possible": null,
+     "surface_method": "room_air",
+     "verdict": {
+      "band_source": "room_air",
+      "qualifier": null,
+      "reason": "interior_room_air",
+      "state": "low"
+     }
+    },
+    "param_hash": "",
+    "ring": [
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534690,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534691,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534692,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534693,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534694,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534695,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534696,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534697,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534698,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534699,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534700,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534701,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534702,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534703,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534704,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534705,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534706,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534707,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534708,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534709,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534710,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534711,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534712,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534713,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534714,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534715,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534716,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534717,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534718,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     },
+     {
+      "approx_bit": false,
+      "c_fav": null,
+      "e": 29.0725,
+      "flags_bitmask": null,
+      "hour": 534719,
+      "method_e": "room_air",
+      "t_cold": null,
+      "t_cold_excl_tg": null,
+      "tg_used": null,
+      "ti": 25.0,
+      "to": null,
+      "to24": null,
+      "ts_c": null,
+      "ts_e": 25.0,
+      "ts_probe": null,
+      "valid_bits": 1
+     }
+    ],
+    "schema_version": 1,
+    "series": {
+     "C": {
+      "approximate_hours": 0,
+      "growth_hours": 0,
+      "held_hours": 0,
+      "hours_by_method": {},
+      "m": 0.0,
+      "paused_hours": 0,
+      "tau": 0,
+      "valid_hours": 0
+     },
+     "E": {
+      "approximate_hours": 0,
+      "growth_hours": 30,
+      "held_hours": 0,
+      "hours_by_method": {
+       "room_air": 30
+      },
+      "m": 0.03372373048693069,
+      "paused_hours": 0,
+      "tau": 0,
+      "valid_hours": 30
+     },
+     "L": {
+      "approximate_hours": 0,
+      "growth_hours": 30,
+      "held_hours": 0,
+      "hours_by_method": {},
+      "m": 0.03372373048693069,
+      "paused_hours": 0,
+      "tau": 0,
+      "valid_hours": 30
+     }
+    },
+    "spot_readings": []
+   }
+  }
+ },
+ "key": "dlabs_hygrisk.<ENTRY>",
+ "minor_version": 1,
+ "version": 1
+}
