@@ -3,5 +3,5 @@
 # pycares 5 breaks the aiodns release that HA 2025.11.0 pins, so it is held below 5.
 pytest-homeassistant-custom-component==0.13.294
 pycares<5
-hypothesis==6.168.3
+hypothesis==6.170.44
 mpmath==1.4.1
